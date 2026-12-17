@@ -55,7 +55,7 @@ nav.top{
 }
 .tbtn:hover{border-color:var(--ink);color:var(--ink)}
 
-/* ---- Hero + Web-Native Paper Figure 1 ---- */
+/* ---- Hero + Paper Figure 1 ---- */
 header.hero{max-width:var(--max);margin:0 auto;padding:44px 24px 26px}
 .tag-line{
   font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;
@@ -88,30 +88,15 @@ h1{
 .lnk.pri:hover{background:#c94816;border-color:#c94816;color:#fff}
 .lnk.dim{opacity:.48;pointer-events:none}
 
-/* Web-Native Figure 1 Teaser Card */
+/* Paper Figure 1 Card */
 .fig1{
-  margin-top:24px;background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden;
+  margin-top:24px;background:#ffffff;border:1px solid var(--rule);border-radius:6px;overflow:hidden;
 }
-.fig1-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:0}
-@media (max-width:860px){.fig1-grid{grid-template-columns:1fr}}
-.fig1-a{padding:16px;border-right:1px solid var(--rule)}
-@media (max-width:860px){.fig1-a{border-right:0;border-bottom:1px solid var(--rule)}}
-.fig1-b{padding:16px;display:flex;flex-direction:column;justify-content:space-between}
-.sub-cap{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;
-  font-family:var(--mono);font-size:11px;color:var(--muted);
-}
-.sub-cap b{color:var(--ink)}
-.t-cols{display:grid;grid-template-columns:64px repeat(5,1fr);gap:5px;align-items:center;font-family:var(--mono);font-size:10px}
-.t-hdr{color:var(--muted);text-align:center;padding-bottom:4px;font-weight:600}
-.t-hdr.cat{color:var(--accent);font-weight:700}
-.t-env{color:var(--ink-2);font-weight:600;font-size:10.5px;text-align:right;padding-right:4px}
-.t-img{width:100%;aspect-ratio:1/1;border-radius:3px;border:1px solid var(--rule);object-fit:cover;transition:transform .14s}
-.t-img.cat{border:1.5px solid var(--accent)}
-.t-img:hover{transform:scale(1.06);z-index:4;position:relative}
+.fig1-img-wrap{padding:16px 18px 12px;background:#ffffff}
+.fig1-img-wrap img{width:100%;height:auto;display:block}
 .fig1-foot{
-  padding:9px 16px;border-top:1px solid var(--rule);background:var(--surface);
-  font-family:var(--mono);font-size:11px;color:var(--ink-2);
+  padding:10px 16px;border-top:1px solid var(--rule);background:var(--surface);
+  font-family:var(--mono);font-size:11px;color:var(--ink-2);line-height:1.55;
 }
 
 /* ---- Sections & Frames ---- */
@@ -144,7 +129,6 @@ section.mod.first{padding-top:26px}
 .tabs button:hover{color:var(--ink);background:var(--surface)}
 .tabs button.on{background:#e9e8e0;color:var(--ink);font-weight:700}
 .tabs button.acc.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
-.tabs button.warn.on{background:rgba(220,38,38,.12);color:var(--red);font-weight:700}
 :root[data-theme="dark"] .tabs button.on{background:#252b36;color:var(--ink)}
 .mbtn{
   border:1px solid var(--rule);background:var(--card);color:var(--ink-2);
@@ -162,7 +146,7 @@ section.mod.first{padding-top:26px}
 .play-wrap iframe{width:100%;height:595px;border:0;display:block}
 @media (max-width:780px){.play-wrap iframe{height:890px}}
 
-/* ---- 02: Fluent Video Rollout Diff ---- */
+/* ---- 02: Flicker-Free Rollout Diff ---- */
 .rgrid{display:grid;gap:10px}
 .rcell{border:1px solid var(--rule);border-radius:4px;padding:6px;background:var(--bg)}
 .rcell.ours{border-color:var(--accent)}
@@ -201,16 +185,20 @@ section.mod.first{padding-top:26px}
   border-left:2px solid var(--accent);background:var(--card);
 }
 
-/* ---- 04: Latent Inspector ---- */
-.wipe-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}
-@media (max-width:820px){.wipe-grid{grid-template-columns:1fr}}
+/* ---- 04: Static Frame-Selectable Latent Inspector (SD-VAE vs CAT ONLY) ---- */
+.lat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.lat3{grid-template-columns:1fr}}
+.lat-card{border:1px solid var(--rule);border-radius:5px;padding:8px;background:var(--bg)}
+.lat-card.ours{border-color:var(--accent)}
+.lat-card canvas{width:100%;aspect-ratio:1/1;border-radius:3px;display:block;background:var(--surface)}
+.lat-cap{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.lat-card.ours .lat-cap b{color:var(--accent)}
 .stage{
-  position:relative;aspect-ratio:1/1;max-height:440px;width:100%;margin:0 auto;
+  position:relative;aspect-ratio:1/1;max-height:420px;width:100%;margin:0 auto;
   border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--surface);
   user-select:none;touch-action:none;cursor:ew-resize;
 }
-.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.stage-l{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .laser{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);transform:translateX(-50%);pointer-events:none}
 .laser-knob{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
@@ -219,30 +207,12 @@ section.mod.first{padding-top:26px}
 }
 .hud{
   position:absolute;top:10px;font-family:var(--mono);font-size:10.5px;font-weight:600;line-height:1.35;
-  padding:4px 9px;border-radius:3px;background:rgba(255,255,255,.90);color:#16181d;
+  padding:4px 9px;border-radius:3px;background:rgba(255,255,255,.92);color:#16181d;
   border:1px solid rgba(22,24,29,.14);backdrop-filter:blur(6px);pointer-events:none;
 }
 .hud.l{left:10px} .hud.r{right:10px;background:rgba(255,244,239,.94);color:var(--accent);border-color:rgba(226,88,34,.35)}
-.side-col{display:flex;flex-direction:column;gap:12px;font-family:var(--mono)}
-.ref-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ref-pair figure{margin:0;border:1px solid var(--rule);border-radius:4px;padding:6px;background:var(--bg)}
-.ref-pair img{width:100%;aspect-ratio:1/1;border-radius:2px}
-.ref-pair figcaption{font-size:10px;color:var(--muted);margin-top:5px;text-align:center}
-.kv-list{border:1px solid var(--rule);border-radius:4px;overflow:hidden;font-size:11.5px}
-.kv-row{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--rule);background:var(--bg)}
-.kv-row:last-child{border-bottom:0}
-.kv-row .k{color:var(--muted)} .kv-row .v{font-weight:600;font-variant-numeric:tabular-nums}
-.kv-row .v.acc{color:var(--accent)}
-.cin-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px;font-family:var(--mono);font-size:11px;text-align:center;color:var(--muted)}
-.cin-labels .b{color:var(--blue);font-weight:600} .cin-labels .a{color:var(--accent);font-weight:700}
-.cin-box{position:relative;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--surface)}
-.cin-box video{width:100%}
-.cin-box .cat-b{position:absolute;top:0;bottom:0;right:0;width:25%;border:2px solid var(--accent);pointer-events:none}
-.spark{margin-top:12px;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--bg)}
-.warn-bar{
-  display:none;margin-top:10px;padding:9px 12px;border:1px solid var(--red);border-radius:4px;
-  font-family:var(--mono);font-size:11.5px;color:var(--red);background:rgba(220,38,38,.05);
-}
+.wipe-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,260px);gap:20px;justify-content:center;align-items:start}
+@media (max-width:780px){.wipe-wrap{grid-template-columns:1fr}}
 
 /* ---- 05: Expanded Plot-First Metrics & Geometry ---- */
 .stack{display:flex;flex-direction:column;gap:18px}
@@ -324,33 +294,13 @@ footer{
     </div>
   </div>
 
-  <!-- Web-Native Interactive Paper Figure 1 (Teaser) -->
+  <!-- Paper Figure 1 (exact content from paper teaser.pdf) -->
   <div class="fig1">
-    <div class="fig1-grid">
-      <div class="fig1-a">
-        <div class="sub-cap">
-          <span><b>(a) Where the latent code changes</b> · 4 physical regimes</span>
-          <div class="tabs" id="f1-mode"><button data-m="dz" class="acc on">|Δz|</button><button data-m="pca" class="acc">PCA</button></div>
-        </div>
-        <div class="t-cols" id="f1-grid"></div>
-      </div>
-      <div class="fig1-b">
-        <div>
-          <div class="sub-cap">
-            <span><b>(b) Rollout PSNR</b> · same 216M DiT world model</span>
-            <span style="color:var(--accent);font-weight:700">3-seed mean</span>
-          </div>
-          <svg class="ch-svg" id="f1-chart" viewBox="0 0 430 228"></svg>
-        </div>
-        <div class="leg" style="margin-top:8px">
-          <span><i style="background:var(--grey)"></i>Original SD-VAE</span>
-          <span><i style="background:var(--blue)"></i>Recon + dec. ref. (ctrl)</span>
-          <span><i style="background:var(--accent)"></i>CAT (ours)</span>
-        </div>
-      </div>
+    <div class="fig1-img-wrap">
+      <img src="static/img/teaser.png" alt="Figure 1: Which latent cells change and rollout PSNR of the same world model">
     </div>
     <div class="fig1-foot">
-      <b>Figure 1 (interactive).</b> Left: stock SD-VAE and recon-tuned encoders fire on static floor/table textures, while CAT concentrates latent change on the moving cloth, arm, sand, and early pouring water stream. Right: domain adaptation provides the bulk of the jump over frozen SD-VAE, and CAT adds up to +1.30 dB over the budget-matched reconstruction control.
+      <b>Figure 1.</b> (a) Four test frames showing the input, true four-step pixel change, and latent change |z<sub>t+4</sub> − z<sub>t</sub>| for each tokenizer: stock SD-VAE and a reconstruction-tuned encoder respond strongly to static background patterns, whereas CAT concentrates latent change on the moving cloth, manipulator, and sand. (b) Rollout PSNR of the identical 216M-parameter causal DiT world model on stock SD-VAE versus CAT latents across all five ACWM-Phys physical regimes.
     </div>
   </div>
 </header>
@@ -364,14 +314,14 @@ footer{
     <a class="mbtn" href="playground.html" target="_blank" rel="noopener">FULLSCREEN ↗</a>
   </div>
   <div class="frame play-wrap">
-    <iframe src="playground.html?embed=1&v=v7" title="CAT Action Playground" loading="eager"></iframe>
+    <iframe src="playground.html?embed=1" title="CAT Action Playground" loading="eager"></iframe>
   </div>
 </section>
 
-<!-- ==================== 02: FLUENT VIDEO ROLLOUT DIFF (CLOTH FIRST, 28 EPS) ==================== -->
+<!-- ==================== 02: FLICKER-FREE ROLLOUT DIFF (CLOTH FIRST, 28 EPS) ==================== -->
 <section class="mod" id="rollouts">
   <div class="mhead">
-    <div class="mhead-l"><span class="idx">02</span><h2>Fluent Open-Loop Rollout Diff</h2></div>
+    <div class="mhead-l"><span class="idx">02</span><h2>Open-Loop Rollout Diff</h2></div>
     <span class="hint" id="r-coords">28 test rollouts · hover any video for 2.5× sync loupe</span>
   </div>
   <div class="frame">
@@ -455,18 +405,18 @@ footer{
   </div>
 </section>
 
-<!-- ==================== 04: LIVE LATENT INSPECTOR (WIPE + 4x CINEMA) ==================== -->
+<!-- ==================== 04: STATIC FRAME-SELECTABLE LATENT INSPECTOR (SD-VAE VS CAT ONLY) ==================== -->
 <section class="mod" id="lab">
   <div class="mhead">
-    <div class="mhead-l"><span class="idx">04</span><h2>Latent Sensitivity &amp; PCA Cinema</h2></div>
-    <span class="hint">drag curtain or watch LIVE 4× episodes + synced speed sparkline</span>
+    <div class="mhead-l"><span class="idx">04</span><h2>Latent Sensitivity: Original SD-VAE vs. CAT</h2></div>
+    <span class="hint">static frame inspector · select any frame t · no video autoplay</span>
   </div>
   <div class="frame">
     <div class="fbar">
       <div class="tabs" id="lab-env"></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <div class="tabs" id="lab-view">
-          <button data-v="live" class="acc on">LIVE 4×</button>
+          <button data-v="side" class="acc on">SIDE-BY-SIDE</button>
           <button data-v="wipe" class="acc">WIPE</button>
         </div>
         <div class="tabs" id="lab-mode">
@@ -477,61 +427,52 @@ footer{
     </div>
 
     <div class="fbody">
-      <div id="sub-live">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:11.5px">
-          <div style="display:flex;gap:6px;align-items:center" id="c-eps"></div>
-          <span id="c-rline" style="color:var(--muted)"></span>
+      <!-- Static 3-panel Side-by-Side: Input o_t | original SD-VAE | CAT (ours) -->
+      <div id="sub-side" class="lat3">
+        <div class="lat-card">
+          <canvas id="lf-in" width="240" height="240"></canvas>
+          <div class="lat-cap"><b>Input o<sub>t</sub></b><span id="lf-t0">t = 04</span></div>
         </div>
-        <div class="cin-labels"><span>o<sub>t</sub></span><span>original SD-VAE</span><span class="b">recon-tuned</span><span class="a">CAT (ours)</span></div>
-        <div class="cin-box"><video id="c-vid" muted playsinline autoplay loop preload="auto"></video><div class="cat-b"></div></div>
-        <div class="ctl">
-          <button class="mbtn" id="c-play">❚❚</button>
-          <input type="range" id="c-seek" min="0" max="46" value="0">
-          <span id="c-st">t=00/46</span>
-          <div class="tabs" id="c-spd"><button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="1.5">1.5×</button></div>
+        <div class="lat-card">
+          <canvas id="lf-sd" width="240" height="240"></canvas>
+          <div class="lat-cap"><b>original SD-VAE</b><span id="lf-m0">|Δz|</span></div>
         </div>
-        <div class="spark">
-          <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-bottom:4px">
-            NORMALIZED STEP SPEED — <b style="color:var(--ink)">pixel (dashed)</b> · <span style="color:var(--grey)">SD-VAE</span> · <span style="color:var(--blue)">recon</span> · <b style="color:var(--accent)">CAT</b>
-          </div>
-          <svg class="ch-svg" id="c-spark" viewBox="0 0 920 84"></svg>
-        </div>
-        <div class="warn-bar" id="c-warn">
-          [COLLAPSE MODE · stack_cube] Without stop-grad, prediction loss shortcuts to z_{t+1} ≈ z_t (r: 0.95 → 0.78). Detected by m(E); mitigated by ZCA whitening.
+        <div class="lat-card ours">
+          <canvas id="lf-cat" width="240" height="240"></canvas>
+          <div class="lat-cap"><b>CAT (ours)</b><span id="lf-m1">|Δz|</span></div>
         </div>
       </div>
 
+      <!-- Static Curtain Wipe: original SD-VAE (left) vs CAT (right) + Input reference -->
       <div id="sub-wipe" style="display:none">
-        <div class="wipe-grid">
+        <div class="wipe-wrap">
           <div class="stage" id="x-stage">
-            <img id="x-r" alt="CAT latent">
-            <div class="stage-l" id="x-lw"><img id="x-l" alt="Baseline latent"></div>
+            <canvas id="x-can" width="420" height="420"></canvas>
             <div class="laser" id="x-bar"><div class="laser-knob" id="x-pct">50%</div></div>
-            <span class="hud l" id="x-tl">SD-VAE</span>
-            <span class="hud r">CAT</span>
+            <span class="hud l">original SD-VAE</span>
+            <span class="hud r">CAT (ours)</span>
           </div>
-          <div class="side-col">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-              <div class="tabs" id="x-left" style="flex:1">
-                <button data-k="stock" class="on">SD-VAE</button>
-                <button data-k="recon">Recon</button>
-                <button data-k="pix">|Δpix|</button>
-              </div>
-              <button class="mbtn on" id="x-auto">AUTO</button>
-            </div>
-            <div class="ref-pair">
-              <figure><img id="x-in" alt="input"><figcaption>o<sub>t</sub> (input)</figcaption></figure>
-              <figure><img id="x-px" alt="pixel diff"><figcaption>|o<sub>t+4</sub> − o<sub>t</sub>|</figcaption></figure>
-            </div>
-            <div class="kv-list" id="x-kv"></div>
+          <div class="lat-card" style="max-width:260px;margin:0 auto">
+            <canvas id="x-in-can" width="240" height="240"></canvas>
+            <div class="lat-cap"><b>Input o<sub>t</sub></b><span id="x-t0">t = 04</span></div>
           </div>
         </div>
+      </div>
+
+      <!-- Static Frame Selector (chips + arrows + range slider) -->
+      <div class="ctl" style="justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <button class="mbtn" id="lf-prev">←</button>
+          <div id="lf-chips" style="display:flex;gap:4px;flex-wrap:wrap"></div>
+          <button class="mbtn" id="lf-next">→</button>
+        </div>
+        <span id="lf-stat" style="color:var(--muted)"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== 05: EXPANDED PLOT-FIRST METRICS & GEOMETRY ==================== -->
+<!-- ==================== 05: EXPANDED PLOT-FIRST METRICS & GEOMETRY (NO STACK CUBE) ==================== -->
 <section class="mod" id="metrics">
   <div class="mhead">
     <div class="mhead-l"><span class="idx">05</span><h2>Metrics &amp; Latent Geometry</h2></div>
@@ -561,12 +502,12 @@ footer{
             <span><i style="background:#a78bfa"></i>DINO align</span>
             <span><i style="background:var(--accent)"></i>CAT (ours)</span>
           </div>
-          <span id="bm-note" style="font-family:var(--mono);font-size:11px;color:var(--muted)">hover any point for exact mean ± std</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">hover any point for exact mean ± std</span>
         </div>
       </div>
     </div>
 
-    <!-- 5B: Ablation Progression Plot (SD-VAE -> +Domain FT -> +CAT Loss -> +Dec Ref) -->
+    <!-- 5B: Ablation Progression Plot -->
     <div class="frame">
       <div class="fbar">
         <span style="font-weight:700;color:var(--ink)">B · ABLATION PROGRESSION (FROM STOCK SD-VAE TO CAT)</span>
@@ -582,7 +523,7 @@ footer{
       </div>
     </div>
 
-    <!-- 5C: Prediction != Reconstruction + Per-Step Crossover (Side by Side) -->
+    <!-- 5C: Prediction != Reconstruction (3 envs, NO removed) + Per-Step Crossover (5 envs, NO removed) -->
     <div class="g2">
       <div class="frame">
         <div class="fbar">
@@ -590,7 +531,7 @@ footer{
           <span style="color:var(--muted)">CAT − control (dB)</span>
         </div>
         <div class="fbody">
-          <svg class="ch-svg" id="rr-svg" viewBox="0 0 480 245"></svg>
+          <svg class="ch-svg" id="rr-svg" viewBox="0 0 480 235"></svg>
           <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px">
             CAT reconstructs slightly worse in every measured env (left), yet predicts better or on par (right).
           </div>
@@ -603,7 +544,7 @@ footer{
           <div id="st-chips" style="display:flex;gap:4px;flex-wrap:wrap"></div>
         </div>
         <div class="fbody">
-          <svg class="ch-svg" id="st-svg" viewBox="0 0 480 245"></svg>
+          <svg class="ch-svg" id="st-svg" viewBox="0 0 480 235"></svg>
           <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px">
             Behind at step 0 (re-encoding only); CAT overtakes on the very first predicted frame (step 1+).
           </div>
@@ -611,7 +552,7 @@ footer{
       </div>
     </div>
 
-    <!-- 5D: Latent Geometry Suite — 2D Trajectory Race + 5-Env Smoothness Cosine Plot -->
+    <!-- 5D: Latent Geometry Suite -->
     <div class="g2">
       <div class="frame">
         <div class="fbar">
@@ -653,7 +594,7 @@ footer{
       </div>
     </div>
 
-    <!-- 5E: 5-Environment Speed Scatter Grid + Latent Probes Visual -->
+    <!-- 5E: 5-Environment Speed Scatter Grid -->
     <div class="frame">
       <div class="fbar">
         <span style="font-weight:700;color:var(--ink)">E · LATENT DISPLACEMENT VS. PIXEL CHANGE (ALL 5 ENVS)</span>
@@ -668,6 +609,7 @@ footer{
       </div>
     </div>
 
+    <!-- 5F: Encoder Geometry Probes Visual -->
     <div class="frame">
       <div class="fbar">
         <span style="font-weight:700;color:var(--ink)">F · ENCODER GEOMETRY PROBES (BEFORE ZCA NORMALIZATION)</span>
@@ -697,10 +639,10 @@ footer{
 }</pre>
     </div>
     <div class="frame">
-      <div class="fbar"><span>QUICKSTART CLI (RELEASE COMING SOON)</span></div>
-      <pre class="mono"><button class="cp">COPY</button>pip install -r requirements.txt
+      <div class="fbar"><span>QUICKSTART CLI</span></div>
+      <pre class="mono"><button class="cp">COPY</button>git clone https://github.com/xavihart/CAT.git &amp;&amp; cd CAT
+pip install -r requirements.txt
 bash scripts/download_data.sh
-ENV_NAME=clothmove METHOD=cat bash scripts/eval_released.sh
 ENV_NAME=clothmove METHOD=cat bash scripts/run.sh</pre>
     </div>
   </div>
@@ -714,11 +656,11 @@ ENV_NAME=clothmove METHOD=cat bash scripts/run.sh</pre>
 </footer>
 <div class="tip" id="tip"></div>
 
-<script src="static/data/bundle.js?v=v7"></script>
+<script src="static/data/bundle.js"></script>
 <script>
 (function(){
 "use strict";
-const VIZ = window.CAT_VIZ, LAT = window.CAT_LAT, RM = window.CAT_ROLL;
+const VIZ = window.CAT_VIZ, LATF = window.CAT_LATF, RM = window.CAT_ROLL;
 const NS = "http://www.w3.org/2000/svg";
 const el = (t, a={}, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -766,76 +708,13 @@ document.querySelectorAll(".cp").forEach(b => b.onclick = () => {
   });
 });
 
-/* ================= HERO FIGURE 1 (WEB-NATIVE TEASER) ================= */
-let f1Mode = "dz";
-function drawFig1Grid(){
-  const g = document.getElementById("f1-grid"); g.innerHTML = "";
-  const hdrs = ["", "Input", "|Δpix|", "SD-VAE", "Recon", "CAT"];
-  hdrs.forEach((h, i) => { const d = document.createElement("div"); d.className = "t-hdr" + (i===5?" cat":""); d.textContent = h; g.appendChild(d); });
-  const scenes = [["clothmove","Cloth"],["robot_arm","Arm"],["push_sand","Sand"],["pour_water","Water"]];
-  scenes.forEach(([k, nm]) => {
-    const lb = document.createElement("div"); lb.className = "t-env"; lb.textContent = nm; g.appendChild(lb);
-    const paths = [
-      `static/xray/${k}_input.png?v=v7`,
-      `static/xray/${k}_pix.png?v=v7`,
-      `static/xray/${k}_${f1Mode}_stock.png?v=v7`,
-      `static/xray/${k}_${f1Mode}_recon.png?v=v7`,
-      `static/xray/${k}_${f1Mode}_cat.png?v=v7`,
-    ];
-    paths.forEach((p, idx) => {
-      const im = document.createElement("img"); im.src = p; im.alt = nm;
-      im.className = "t-img" + (idx===4?" cat":"");
-      g.appendChild(im);
-    });
-  });
-}
-document.getElementById("f1-mode").onclick = e => {
-  if (!e.target.dataset.m) return; f1Mode = e.target.dataset.m;
-  [...e.currentTarget.children].forEach(b => b.classList.toggle("on", b.dataset.m === f1Mode));
-  drawFig1Grid();
-};
-function drawFig1Chart(){
-  const svg = document.getElementById("f1-chart"); svg.innerHTML = "";
-  const rows = [
-    ["robot_arm", "Robot Arm"], ["push_rope", "Push Rope"], ["push_sand", "Push Sand"],
-    ["pour_water", "Pour Water"], ["clothmove", "Cloth Move"]
-  ];
-  const W = 430, H = 228, L = 78, R = 52, T = 10, B = 28;
-  const rH = (H - T - B) / rows.length;
-  const ticks = [25, 30, 35, 40, 45];
-  const X = v => L + (v - 24) / (45 - 24) * (W - L - R);
-  ticks.forEach(t => {
-    svg.appendChild(el("line", {x1:X(t), x2:X(t), y1:T, y2:H-B, class:"gr"}));
-    svg.appendChild(el("text", {x:X(t), y:H-11, "text-anchor":"middle", class:"ax"}, t));
-  });
-  svg.appendChild(el("text", {x:W-R+6, y:H-11, class:"ax"}, "dB"));
-  rows.forEach(([k, nm], i) => {
-    const y = T + rH * i + rH / 2;
-    const d = VIZ.main.psnr[k];
-    const vSt = d[0][0], vCtrl = d[2][0], vCat = d[4][0], gain = VIZ.paired[k].psnr[0];
-    svg.appendChild(el("text", {x:L-8, y:y+3.5, "text-anchor":"end", style:"font-weight:600"}, nm));
-    // Domain-FT connector (grey -> blue)
-    svg.appendChild(el("line", {x1:X(vSt), x2:X(vCtrl), y1:y, y2:y, stroke:css("--blue"), "stroke-width":3, opacity:0.35}));
-    // CAT gain connector (blue -> orange)
-    svg.appendChild(el("line", {x1:X(vCtrl), x2:X(vCat), y1:y, y2:y, stroke:css("--accent"), "stroke-width":4}));
-    svg.appendChild(el("circle", {cx:X(vSt), cy:y, r:4.2, fill:css("--grey")}));
-    svg.appendChild(el("circle", {cx:X(vCtrl), cy:y, r:4.5, fill:css("--blue")}));
-    svg.appendChild(el("circle", {cx:X(vCat), cy:y, r:5.6, fill:css("--accent"), stroke:css("--card"), "stroke-width":1.5}));
-    const sig = gain >= 0.2;
-    svg.appendChild(el("text", {x:X(Math.max(vCat, vCtrl))+8, y:y+3.5, style:sig?`fill:${css("--accent")};font-weight:700`:`fill:${css("--muted")}`}, (gain>=0?"+":"")+gain.toFixed(2)));
-    const hit = el("rect", {x:0, y:y-rH/2, width:W, height:rH, class:"hit"});
-    hit.addEventListener("mousemove", ev => showTip(ev, `<b>${nm}</b><br>SD-VAE: ${vSt.toFixed(2)} dB<br>Recon+dec (ctrl): ${vCtrl.toFixed(2)} dB<br><b>CAT: ${vCat.toFixed(2)} dB</b> (${gain>=0?"+":""}${gain.toFixed(2)} vs ctrl)`));
-    hit.addEventListener("mouseleave", hideTip); svg.appendChild(hit);
-  });
-}
-
-/* ================= 02: FLUENT VIDEO ROLLOUT DIFF (CLOTH FIRST!) ================= */
+/* ================= 02: FLICKER-FREE ROLLOUT DIFF (CLEAN ENDED-SYNC, ZERO MID-PLAY SEEKS) ================= */
 const R_ENVS = [["clothmove","Cloth Move"],["robot_arm","Robot Arm"],["push_rope","Push Rope"],["push_sand","Push Sand"],["pour_water","Pour Water (early)"]];
 const MAG = [[0,0,4],[16,12,45],[44,17,95],[81,18,124],[114,31,129],[151,44,128],[183,55,121],[216,74,108],[241,96,93],[251,131,94],[254,167,114],[254,201,141],[253,231,170],[252,253,191]];
 const mag = t => { const x = Math.max(0,Math.min(1,t))*(MAG.length-1), i = Math.min(MAG.length-2,x|0), f = x-i; return [(MAG[i][0]+(MAG[i+1][0]-MAG[i][0])*f)|0,(MAG[i][1]+(MAG[i+1][1]-MAG[i][1])*f)|0,(MAG[i][2]+(MAG[i+1][2]-MAG[i][2])*f)|0]; };
 
 let rEnv = "clothmove", rEp = 0, rView = "rgb", rPlay = true, rLoupe = true, rSpd = 1.0, rWRef = 1, rWPos = 0.5, rWDrag = false;
-let rVids = [], rLoupeXY = null;
+let rVids = [], rLoupeXY = null, rGen = 0;
 const rEnvB = document.getElementById("r-env"), rGrid = document.getElementById("r-grid"), rSl = document.getElementById("r-sl");
 const offGT = document.createElement("canvas"); offGT.width = 240; offGT.height = 240;
 const offPr = document.createElement("canvas"); offPr.width = 240; offPr.height = 240;
@@ -847,7 +726,15 @@ R_ENVS.forEach(([id, nm]) => {
   if (id === rEnv) b.className = "on"; rEnvB.appendChild(b);
 });
 
+function restartRollGroup(gen){
+  if (gen !== rGen || !rPlay || !rVids.length) return;
+  rVids.forEach(v => { v.pause(); v.currentTime = 0; v.playbackRate = rSpd; });
+  rVids.forEach(v => v.play().catch(()=>{}));
+}
+
 function buildRoll(){
+  rGen++;
+  const gen = rGen;
   [...rEnvB.children].forEach(b => b.classList.toggle("on", b.dataset.e === rEnv));
   [...document.getElementById("r-view").children].forEach(b => b.classList.toggle("on", b.dataset.v === rView));
   const E = RM[rEnv]; if (rEp >= E.length) rEp = 0;
@@ -858,10 +745,9 @@ function buildRoll(){
   });
   const X = E[rEp], R = X.rows.length;
   document.getElementById("r-badge").textContent = X.native
-    ? "native 16-frame 60k-step rollout (early pour)"
-    : `fluent 16fps video · ${R} panels · IND test`;
+    ? "native 16-frame 60k-step rollout · 8 fps"
+    : `6 native keyframes (t=0,3,6,9,12,15) · 3 fps · ${R} panels`;
 
-  // Wipe ref options
   const wref = document.getElementById("r-wref"); wref.innerHTML = "";
   const refs = X.rows.slice(1, R - 1).map((r, i) => [i + 1, r.name]);
   if (rWRef >= R - 1) rWRef = refs[refs.length - 1][0];
@@ -870,7 +756,6 @@ function buildRoll(){
     b.onclick = () => { rWRef = ri; buildRoll(); }; wref.appendChild(b);
   });
 
-  // Always mount videos in rGrid (even in wipe mode, keep videos hidden in DOM so wipe canvas reads live frames!)
   rGrid.style.display = rView === "wipe" ? "none" : "grid";
   document.getElementById("r-wipe-box").style.display = rView === "wipe" ? "block" : "none";
   rGrid.style.gridTemplateColumns = `repeat(${R}, minmax(0,1fr))`;
@@ -879,9 +764,10 @@ function buildRoll(){
   X.rows.forEach((row, ri) => {
     const cell = document.createElement("div");
     cell.className = "rcell" + (row.name.startsWith("CAT") ? " ours" : "");
+    // Note: NO `loop` attribute — we synchronize replay cleanly on v0's `ended` event so videos NEVER fight/flicker!
     cell.innerHTML = `
       <div class="rcwrap">
-        <video muted playsinline loop preload="auto" src="${row.video}?v=v7"></video>
+        <video muted playsinline preload="auto" src="${row.video}"></video>
         <canvas class="err-c" width="240" height="240"></canvas>
         <div class="loupe"><canvas width="92" height="92"></canvas></div>
       </div>
@@ -892,9 +778,17 @@ function buildRoll(){
     rVids.push(v);
     if (rView === "err" && ri > 0) cell.querySelector("canvas.err-c").style.display = "block";
   });
-  if (rPlay) rVids.forEach(v => v.play().catch(()=>{}));
 
-  // Sync hover 2.5x loupe across all video panels!
+  // Clean lockstep replay on v0 ended (tiny 280ms end-frame breath so final frame is clearly visible!)
+  rVids[0].addEventListener("ended", () => {
+    if (gen !== rGen || !rPlay) return;
+    setTimeout(() => restartRollGroup(gen), 280);
+  });
+
+  // Wait until every panel has its first frame decoded, then start together cleanly
+  Promise.all(rVids.map(v => v.readyState >= 2 ? Promise.resolve() : new Promise(res => v.addEventListener("loadeddata", res, {once:true}))))
+    .then(() => { if (gen === rGen && rPlay) restartRollGroup(gen); });
+
   const ws = [...rGrid.querySelectorAll(".rcwrap")];
   ws.forEach(w => {
     w.addEventListener("mousemove", ev => {
@@ -914,10 +808,8 @@ function buildRoll(){
 (function rollLoop(){
   const X = RM[rEnv][rEp], v0 = rVids[0];
   if (v0 && v0.readyState >= 2 && v0.duration){
-    const f = v0.currentTime / v0.duration;
+    const f = Math.min(1, v0.currentTime / v0.duration);
     rSl.value = Math.round(f * 1000);
-    // Keep follower videos tightly synced to v0
-    rVids.slice(1).forEach(v => { if (Math.abs(v.currentTime - v0.currentTime) > 0.08) v.currentTime = v0.currentTime; });
     const stepNum = Math.min(X.t_max, Math.round(f * X.t_max));
     document.getElementById("r-tl").textContent = `step ${String(stepNum).padStart(2,"0")}/${X.t_max}`;
 
@@ -954,14 +846,12 @@ function buildRoll(){
           }
           errC.getContext("2d").putImageData(id, 0, 0);
         }
-        // Per-frame PSNR badge
         const p = X.rows[ri].psnr;
         if (!p) cell.querySelector(".rp").textContent = "GT";
         else {
           const pi = Math.min(p.length - 1, Math.floor(f * p.length));
           cell.querySelector(".rp").textContent = p[pi].toFixed(1) + " dB";
         }
-        // Sync 2.5x loupe
         if (rLoupe && rLoupeXY){
           const w2 = cell.querySelector(".rcwrap"), lp = w2.querySelector(".loupe"), lpc = lp.querySelector("canvas");
           const [ux, uy] = rLoupeXY;
@@ -985,7 +875,8 @@ document.getElementById("r-view").onclick = e => { if (e.target.dataset.v){ rVie
 document.getElementById("r-loupe").onclick = e => { rLoupe = !rLoupe; e.target.classList.toggle("on", rLoupe); };
 document.getElementById("r-play").onclick = () => {
   rPlay = !rPlay; document.getElementById("r-play").textContent = rPlay ? "❚❚" : "▶";
-  rVids.forEach(v => rPlay ? v.play().catch(()=>{}) : v.pause());
+  if (rPlay) rVids.forEach(v => { if (v.ended) v.currentTime = 0; v.play().catch(()=>{}); });
+  else rVids.forEach(v => v.pause());
 };
 document.getElementById("r-spd").onclick = e => {
   if (!e.target.dataset.s) return; rSpd = +e.target.dataset.s;
@@ -995,7 +886,7 @@ document.getElementById("r-spd").onclick = e => {
 rSl.oninput = () => {
   const f = +rSl.value / 1000;
   rPlay = false; document.getElementById("r-play").textContent = "▶";
-  rVids.forEach(v => { v.pause(); if (v.duration) v.currentTime = f * v.duration; });
+  rVids.forEach(v => { v.pause(); if (v.duration) v.currentTime = Math.min(v.duration - 0.01, f * v.duration); });
 };
 const rwSt = document.getElementById("r-wstage");
 const rwM = ev => { const r = rwSt.getBoundingClientRect(); rWPos = Math.max(0.05, Math.min(0.95, (ev.clientX-r.left)/r.width)); };
@@ -1062,97 +953,80 @@ document.querySelectorAll(".term").forEach(t => t.onclick = () => { syncEq(t.dat
 })(performance.now());
 pShow(0, false);
 
-/* ================= 04: LIVE LATENT INSPECTOR ================= */
-const ENVS_5 = [["clothmove","Cloth",false],["robot_arm","Arm",false],["push_rope","Rope",false],["pour_water","Water",false],["push_sand","Sand",false]];
-const ENVS_6 = [...ENVS_5, ["stack_cube","stack_cube (!)",true]];
-let labEnv = "clothmove", labView = "live", labMode = "dz", xLeft = "stock", xPos = 0.5, xAuto = true, xDrag = false, xPh = 0, cEp = 0, cPlay = true;
-const labEnvBox = document.getElementById("lab-env"), cVid = document.getElementById("c-vid"), cSeek = document.getElementById("c-seek");
+/* ================= 04: STATIC FRAME-SELECTABLE LATENT INSPECTOR (SD-VAE VS CAT ONLY) ================= */
+const ENVS_5 = [["clothmove","Cloth Move"],["robot_arm","Robot Arm"],["push_rope","Push Rope"],["pour_water","Pour Water"],["push_sand","Push Sand"]];
+let labEnv = "clothmove", labView = "side", labMode = "dz", labFi = 2, xPos = 0.5, xDrag = false;
+const labEnvBox = document.getElementById("lab-env"), lfChips = document.getElementById("lf-chips");
+const lfCache = {};
 
-function syncLab(){
-  labEnvBox.innerHTML = "";
-  const list = labView === "live" ? ENVS_6 : ENVS_5;
-  if (labView === "wipe" && labEnv === "stack_cube") labEnv = "clothmove";
-  list.forEach(([id, nm, isW]) => {
-    const b = document.createElement("button"); b.textContent = nm; b.dataset.e = id;
-    if (isW) b.classList.add("warn"); if (id === labEnv) b.classList.add("on");
-    labEnvBox.appendChild(b);
-  });
+ENVS_5.forEach(([id, nm]) => {
+  const b = document.createElement("button"); b.textContent = nm; b.dataset.e = id;
+  if (id === labEnv) b.className = "on"; labEnvBox.appendChild(b);
+});
+LATF.frames.forEach((t, i) => {
+  const b = document.createElement("button"); b.className = "mbtn" + (i === labFi ? " on" : "");
+  b.textContent = `t=${String(t).padStart(2,"0")}`;
+  b.onclick = () => { labFi = i; renderLabStatic(); };
+  lfChips.appendChild(b);
+});
+
+function loadLatSheet(src, cb){
+  if (lfCache[src] && lfCache[src].complete){ cb(lfCache[src]); return; }
+  const im = lfCache[src] || new Image();
+  lfCache[src] = im;
+  im.onload = () => cb(im);
+  if (!im.src) im.src = src;
+}
+
+function renderLabStatic(){
+  [...labEnvBox.children].forEach(b => b.classList.toggle("on", b.dataset.e === labEnv));
   [...document.getElementById("lab-view").children].forEach(b => b.classList.toggle("on", b.dataset.v === labView));
   [...document.getElementById("lab-mode").children].forEach(b => b.classList.toggle("on", b.dataset.m === labMode));
+  [...lfChips.children].forEach((b, i) => b.classList.toggle("on", i === labFi));
+  document.getElementById("sub-side").style.display = labView === "side" ? "" : "none";
   document.getElementById("sub-wipe").style.display = labView === "wipe" ? "" : "none";
-  document.getElementById("sub-live").style.display = labView === "live" ? "" : "none";
-  if (labView === "wipe"){
-    cVid.pause();
-    [...document.getElementById("x-left").children].forEach(b => b.classList.toggle("on", b.dataset.k === xLeft));
-    document.getElementById("x-l").src = (xLeft === "pix" ? `static/xray/${labEnv}_pix.png` : `static/xray/${labEnv}_${labMode}_${xLeft}.png`) + "?v=v7";
-    document.getElementById("x-r").src = `static/xray/${labEnv}_${labMode}_cat.png?v=v7`;
-    document.getElementById("x-in").src = `static/xray/${labEnv}_input.png?v=v7`;
-    document.getElementById("x-px").src = `static/xray/${labEnv}_pix.png?v=v7`;
-    document.getElementById("x-tl").textContent = {stock:"SD-VAE", recon:"RECON", pix:"|Δpix|"}[xLeft];
-    const r = VIZ.latspeed[labEnv].r, cs = VIZ.smooth[labEnv].cos, g = VIZ.paired[labEnv].psnr;
-    document.getElementById("x-kv").innerHTML = `
-      <div class="kv-row"><span class="k">CAT − control</span><span class="v acc">${g[0]>=0?"+":""}${g[0].toFixed(2)} ± ${g[1].toFixed(2)} dB</span></div>
-      <div class="kv-row"><span class="k">speed corr r</span><span class="v">${r.stock.toFixed(2)} → <span style="color:var(--accent)">${r.cat.toFixed(2)}</span></span></div>
-      <div class="kv-row"><span class="k">smooth cos θ</span><span class="v">${cs.stock.toFixed(2)} → <span style="color:var(--accent)">${cs.cat.toFixed(2)}</span></span></div>`;
-  } else {
-    const eps = LAT[labEnv]; if (cEp >= eps.length) cEp = 0;
-    const epB = document.getElementById("c-eps"); epB.innerHTML = "";
-    eps.forEach((x, i) => {
-      const b = document.createElement("button"); b.className = "mbtn" + (i === cEp ? " on" : "");
-      b.textContent = "ep " + x.ep; b.onclick = () => { cEp = i; syncLab(); }; epB.appendChild(b);
-    });
-    const it = eps[cEp]; cSeek.max = it.T - 1;
-    cVid.src = (labMode === "dz" ? it.dz_video : it.pca_video) + "?v=v7";
-    const sp = document.querySelector("#c-spd .on"); cVid.playbackRate = sp ? +sp.dataset.s : 1;
-    if (cPlay) cVid.play().catch(()=>{});
-    const r = VIZ.latspeed[labEnv].r;
-    document.getElementById("c-rline").textContent = `Pearson r: SD-VAE ${r.stock.toFixed(2)} · recon ${r.recon.toFixed(2)} · CAT ${r.cat.toFixed(2)}`;
-    document.getElementById("c-warn").style.display = labEnv === "stack_cube" ? "block" : "none";
-    drawSpark(0);
-  }
-}
-function setX(p){
-  xPos = Math.max(0.05, Math.min(0.95, p));
-  document.getElementById("x-lw").style.clipPath = `inset(0 ${(1-xPos)*100}% 0 0)`;
-  document.getElementById("x-bar").style.left = (xPos*100) + "%";
-  document.getElementById("x-pct").textContent = Math.round(xPos*100) + "%";
-}
-function drawSpark(ti){
-  const it = LAT[labEnv][cEp], sp = it.speed, T = it.T, svg = document.getElementById("c-spark"); svg.innerHTML = "";
-  const W=920, H=84, L=8, R=8, U=8, B=8, X = i => L + i/Math.max(1,T-1)*(W-L-R);
-  const N = a => { const mx = Math.max(...a, 1e-6); return a.map(v => v/mx); };
-  [["pix",css("--ink"),1.4,"4 3"],["stock",css("--grey"),1.4,""],["recon",css("--blue"),1.6,""],["cat",css("--accent"),2.5,""]].forEach(([k,col,sw,d]) => {
-    const a = N(sp[k]), pts = a.map((v,i)=>`${X(i).toFixed(1)},${(H-B-v*(H-U-B)).toFixed(1)}`).join(" ");
-    const at = {fill:"none", stroke:col, "stroke-width":sw, points:pts}; if(d) at["stroke-dasharray"] = d;
-    svg.appendChild(el("polyline", at));
-    svg.appendChild(el("circle", {cx:X(ti), cy:H-B-a[Math.min(ti,a.length-1)]*(H-U-B), r:k==="cat"?4:2.8, fill:col}));
+
+  const tVal = LATF.frames[labFi], mLbl = labMode === "dz" ? "|Δz| sensitivity" : "3-ch PCA";
+  document.getElementById("lf-t0").textContent = `t = ${String(tVal).padStart(2,"0")}`;
+  document.getElementById("x-t0").textContent  = `t = ${String(tVal).padStart(2,"0")}`;
+  document.getElementById("lf-m0").textContent = mLbl;
+  document.getElementById("lf-m1").textContent = mLbl;
+
+  const r = VIZ.latspeed[labEnv].r, cs = VIZ.smooth[labEnv].cos;
+  document.getElementById("lf-stat").textContent = `speed r: SD-VAE ${r.stock.toFixed(2)} → CAT ${r.cat.toFixed(2)} · smooth cos θ: ${cs.stock.toFixed(2)} → ${cs.cat.toFixed(2)}`;
+
+  const src = LATF.envs[labEnv][labMode];
+  const cell = LATF.cell, sy = labFi * cell;
+  loadLatSheet(src, im => {
+    if (labView === "side"){
+      document.getElementById("lf-in").getContext("2d").drawImage(im, 0,      sy, cell, cell, 0, 0, 240, 240);
+      document.getElementById("lf-sd").getContext("2d").drawImage(im, cell,   sy, cell, cell, 0, 0, 240, 240);
+      document.getElementById("lf-cat").getContext("2d").drawImage(im, cell*2, sy, cell, cell, 0, 0, 240, 240);
+    } else {
+      const c = document.getElementById("x-can"), ctx = c.getContext("2d");
+      ctx.drawImage(im, cell*2, sy, cell, cell, 0, 0, c.width, c.height);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.round(c.width * xPos), c.height); ctx.clip();
+      ctx.drawImage(im, cell,   sy, cell, cell, 0, 0, c.width, c.height); ctx.restore();
+      document.getElementById("x-bar").style.left = (xPos*100) + "%";
+      document.getElementById("x-pct").textContent = Math.round(xPos*100) + "%";
+      document.getElementById("x-in-can").getContext("2d").drawImage(im, 0, sy, cell, cell, 0, 0, 240, 240);
+    }
   });
-  svg.appendChild(el("line", {x1:X(ti), x2:X(ti), y1:U, y2:H-B, stroke:css("--accent"), "stroke-width":1.2, "stroke-dasharray":"2 2"}));
 }
-labEnvBox.onclick = e => { if (e.target.dataset.e){ labEnv = e.target.dataset.e; cEp = 0; syncLab(); }};
-document.getElementById("lab-view").onclick = e => { if (e.target.dataset.v){ labView = e.target.dataset.v; syncLab(); }};
-document.getElementById("lab-mode").onclick = e => { if (e.target.dataset.m){ labMode = e.target.dataset.m; syncLab(); }};
-document.getElementById("x-left").onclick = e => { if (e.target.dataset.k){ xLeft = e.target.dataset.k; syncLab(); }};
-document.getElementById("x-auto").onclick = e => { xAuto = !xAuto; e.target.classList.toggle("on", xAuto); };
+
+labEnvBox.onclick = e => { if (e.target.dataset.e){ labEnv = e.target.dataset.e; renderLabStatic(); }};
+document.getElementById("lab-view").onclick = e => { if (e.target.dataset.v){ labView = e.target.dataset.v; renderLabStatic(); }};
+document.getElementById("lab-mode").onclick = e => { if (e.target.dataset.m){ labMode = e.target.dataset.m; renderLabStatic(); }};
+document.getElementById("lf-prev").onclick = () => { labFi = (labFi - 1 + LATF.frames.length) % LATF.frames.length; renderLabStatic(); };
+document.getElementById("lf-next").onclick = () => { labFi = (labFi + 1) % LATF.frames.length; renderLabStatic(); };
 const xSt = document.getElementById("x-stage");
-const xMove = ev => { const r = xSt.getBoundingClientRect(); setX((ev.clientX-r.left)/r.width); };
-xSt.addEventListener("pointerdown", ev => { xDrag=true; xAuto=false; document.getElementById("x-auto").classList.remove("on"); xSt.setPointerCapture(ev.pointerId); xMove(ev); });
+const xMove = ev => { const r = xSt.getBoundingClientRect(); xPos = Math.max(0.05, Math.min(0.95, (ev.clientX-r.left)/r.width)); renderLabStatic(); };
+xSt.addEventListener("pointerdown", ev => { xDrag=true; xSt.setPointerCapture(ev.pointerId); xMove(ev); });
 xSt.addEventListener("pointermove", ev => { if(xDrag) xMove(ev); });
 xSt.addEventListener("pointerup", () => xDrag=false);
-document.getElementById("c-play").onclick = () => { cPlay=!cPlay; document.getElementById("c-play").textContent=cPlay?"❚❚":"▶"; if(cPlay)cVid.play().catch(()=>{}); else cVid.pause(); };
-document.getElementById("c-spd").onclick = e => { if(!e.target.dataset.s)return; [...e.currentTarget.children].forEach(b=>b.classList.toggle("on",b===e.target)); cVid.playbackRate=+e.target.dataset.s; };
-cSeek.oninput = () => { const it=LAT[labEnv][cEp], ti=+cSeek.value; cPlay=false; document.getElementById("c-play").textContent="▶"; cVid.pause(); if(cVid.duration)cVid.currentTime=(ti/Math.max(1,it.T-1))*cVid.duration; document.getElementById("c-st").textContent=`t=${String(ti).padStart(2,"0")}/${it.T-1}`; drawSpark(ti); };
-(function labLoop(){
-  if (labView==="wipe" && xAuto && !xDrag){ xPh += 0.017; setX(0.5 + 0.36 * Math.sin(xPh)); }
-  if (labView==="live" && cVid.duration && !cVid.paused){
-    const it = LAT[labEnv][cEp], ti = Math.min(it.T-1, Math.floor(cVid.currentTime/cVid.duration*it.T));
-    cSeek.value = ti; document.getElementById("c-st").textContent = `t=${String(ti).padStart(2,"0")}/${it.T-1}`; drawSpark(ti);
-  }
-  requestAnimationFrame(labLoop);
-})();
-syncLab(); setX(0.5);
+renderLabStatic();
 
-/* ================= 05: EXPANDED PLOT-FIRST METRICS & GEOMETRY ================= */
+/* ================= 05: EXPANDED PLOT-FIRST METRICS & GEOMETRY (NO STACK CUBE) ================= */
 const ALL5 = [["clothmove","Cloth Move"],["robot_arm","Robot Arm"],["push_rope","Push Rope"],["pour_water","Pour Water"],["push_sand","Push Sand"]];
 let bmMetric = "psnr";
 document.getElementById("bm-metric").onclick = e => {
@@ -1163,7 +1037,6 @@ document.getElementById("bm-metric").onclick = e => {
 
 function drawBenchmarkGrid(){
   const grid = document.getElementById("bm-grid"); grid.innerHTML = "";
-  const lower = bmMetric === "pose";
   const cols = [css("--grey"), "#93c5fd", css("--blue"), "#a78bfa", css("--accent")];
   const shortN = ["SD-VAE", "recon", "ctrl", "DINO", "CAT"];
   ALL5.forEach(([ek, enm]) => {
@@ -1226,8 +1099,9 @@ function drawAblationPlot(){
 
 function drawRR(){
   const svg = document.getElementById("rr-svg"); svg.innerHTML = "";
-  const W=480, H=245, L=86, mid=268, R=20, T=26, B=26;
-  const list = [["robot_arm","Robot Arm"],["clothmove","Cloth Move"],["pour_water","Pour Water"],["stack_cube","Stack Cube"]];
+  const W=480, H=235, L=86, mid=268, R=20, T=26, B=26;
+  // 3 measured environments ONLY (NO removed!)
+  const list = [["robot_arm","Robot Arm"],["clothmove","Cloth Move"],["pour_water","Pour Water"]];
   const rH = (H-T-B)/list.length, xL = v => L+(v+1.6)/1.6*(mid-L-18), xR = v => (mid+16)+(v+0.4)/2.2*(W-R-mid-16);
   svg.appendChild(el("text", {x:(L+mid-18)/2, y:15, "text-anchor":"middle", style:`fill:${css("--red")};font-weight:700`}, "← RECONSTRUCTION Δ (worse)"));
   svg.appendChild(el("text", {x:(mid+16+W-R)/2, y:15, "text-anchor":"middle", style:`fill:${css("--accent")};font-weight:700`}, "ROLLOUT Δ (better) →"));
@@ -1236,7 +1110,7 @@ function drawRR(){
   [-1.5,-1.0,-0.5,0].forEach(t => svg.appendChild(el("text", {x:xL(t), y:H-8, "text-anchor":"middle", class:"ax"}, t)));
   [0,0.5,1.0,1.5].forEach(t => svg.appendChild(el("text", {x:xR(t), y:H-8, "text-anchor":"middle", class:"ax"}, (t>0?"+":"")+t)));
   list.forEach(([k, nm], i) => {
-    const d = VIZ.recon_vs_rollout[k], y = T+rH*i+rH/2, bh = 20;
+    const d = VIZ.recon_vs_rollout[k], y = T+rH*i+rH/2, bh = 24;
     svg.appendChild(el("text", {x:L-8, y:y+3.5, "text-anchor":"end", style:"font-weight:600"}, nm));
     svg.appendChild(el("rect", {x:xL(d.recon_diff), y:y-bh/2, width:Math.max(2,xL(0)-xL(d.recon_diff)), height:bh, rx:3, fill:css("--red"), opacity:.82}));
     const col = d.roll_diff - d.roll_sd > 0 ? css("--accent") : css("--grey");
@@ -1248,8 +1122,9 @@ function drawRR(){
   });
 }
 
-const SCOL = {robot_arm:"#e25822", clothmove:"#2563eb", push_rope:"#059669", pour_water:"#7c3aed", push_sand:"#d97706", stack_cube:"#dc2626"};
-const SNM = {robot_arm:"arm", clothmove:"cloth", push_rope:"rope", pour_water:"water", push_sand:"sand", stack_cube:"cube(!)"};
+// 5 main environments ONLY (NO removed!)
+const SCOL = {robot_arm:"#e25822", clothmove:"#2563eb", push_rope:"#059669", pour_water:"#7c3aed", push_sand:"#d97706"};
+const SNM = {robot_arm:"arm", clothmove:"cloth", push_rope:"rope", pour_water:"water", push_sand:"sand"};
 let stepSet = new Set(["robot_arm","clothmove","push_rope"]);
 const stChips = document.getElementById("st-chips");
 Object.keys(SNM).forEach(k => {
@@ -1261,7 +1136,7 @@ Object.keys(SNM).forEach(k => {
 });
 function drawSteps(){
   const svg = document.getElementById("st-svg"); svg.innerHTML = "";
-  const W=480, H=245, L=40, R=14, T=12, B=28, ks=[...stepSet];
+  const W=480, H=235, L=40, R=14, T=12, B=28, ks=[...stepSet];
   let lo=-1.1, hi=0.6;
   ks.forEach(k => VIZ.paired[k].steps.mean.forEach((m,i)=>{ const s=VIZ.paired[k].steps.std[i]; lo=Math.min(lo,m-s); hi=Math.max(hi,m+s); }));
   const ticks = nice(lo-0.1, hi+0.1, 4), y0=ticks[0], y1=ticks[ticks.length-1];
@@ -1388,7 +1263,6 @@ function drawScatterGrid(){
       for(let i=0;i<ls.pix.length;i+=2){
         svg.appendChild(el("circle", {cx:X(ls.pix[i]).toFixed(1), cy:Y(ys[i]).toFixed(1), r:k==="cat"?1.9:1.4, fill:col, opacity:k==="cat"?0.72:0.38}));
       }
-      // Trend line
       const n=ls.pix.length, mx=ls.pix.reduce((a,b)=>a+b,0)/n, my=ys.reduce((a,b)=>a+b,0)/n;
       let num=0, den=0; for(let i=0;i<n;i++){ num+=(ls.pix[i]-mx)*(ys[i]-my); den+=(ls.pix[i]-mx)**2; }
       const sl=den>1e-9?num/den:0, ic=my-sl*mx;
@@ -1434,7 +1308,6 @@ function drawProbes(){
 }
 
 function drawAllPlots(){
-  drawFig1Grid(); drawFig1Chart();
   drawBenchmarkGrid(); drawAblationPlot(); drawRR(); drawSteps();
   syncGeo(); drawCosBars(); drawScatterGrid(); drawProbes();
 }
