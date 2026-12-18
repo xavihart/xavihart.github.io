@@ -4,22 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Haotian Xue</title>
-<meta name="description" content="Haotian Xue — Ph.D. student in Machine Learning at Georgia Tech. Research in video diffusion, world models, Physical AI, robotics, and Safe AI." />
+<meta name="description" content="Haotian Xue — Ph.D. student in Machine Learning at Georgia Tech. Research in Generative AI, Physical AI, video world models, robotics, and Safe AI." />
 <link rel="shortcut icon" href="static/image/logos/georgia-tech-yellow-jackets-ncaa-logo-sticker-5145-756891.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --ink:    #1f2328;
-    --ink-2:  #4b5563;
-    --muted:  #767e8a;
-    --line:   #eaecef;
-    --link:   #1a5fb4;
-    --link-h: #0f3f7d;
-    --tint:   #f6f8fb;
-    --serif:  "Newsreader", Georgia, "Times New Roman", serif;
-    --sans:   "Source Sans 3", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --ink:    #111827;
+    --ink-2:  #374151;
+    --muted:  #6b7280;
+    --line:   #e5e7eb;
+    --link:   #1d4ed8;
+    --link-h: #1e3a8a;
+    --tint:   #f8fafc;
+    --sans:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,7 +30,7 @@
     background: #fff;
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 15.5px;
+    font-size: 14.8px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
@@ -40,10 +39,10 @@
   a:hover { color: var(--link-h); text-decoration: underline; text-underline-offset: 2px; }
   strong { font-weight: 600; color: var(--ink); }
 
-  /* Quiet minimal top bar */
+  /* Minimal clean top bar */
   .topnav {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
     padding-bottom: 14px;
@@ -51,43 +50,41 @@
     border-bottom: 1px solid var(--line);
   }
   .topnav .site-name {
-    font-family: var(--serif);
-    font-size: 19px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 600;
     color: var(--ink);
-    letter-spacing: -.01em;
+    letter-spacing: -.015em;
   }
   .topnav .site-name:hover { text-decoration: none; color: var(--link); }
   .topnav .nav-links {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 20px;
-    font-size: 14.5px;
+    font-size: 14px;
   }
-  .topnav .nav-links a { color: var(--ink-2); }
-  .topnav .nav-links a:hover { color: var(--link); }
+  .topnav .nav-links a { color: var(--muted); }
+  .topnav .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
-  /* Hero: editorial bio on left, portrait on right */
+  /* Hero: bio left, portrait right */
   .hero {
     display: flex;
-    gap: 42px;
+    gap: 40px;
     align-items: flex-start;
-    margin-bottom: 34px;
+    margin-bottom: 32px;
   }
   .hero-text { flex: 1; min-width: 0; }
   .hero-text h1 {
-    font-family: var(--serif);
-    font-size: 34px;
-    font-weight: 500;
-    letter-spacing: -.015em;
-    line-height: 1.15;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.18;
     color: var(--ink);
-    margin-bottom: 4px;
+    margin-bottom: 5px;
   }
   .hero-text .subtitle {
-    font-size: 14.5px;
+    font-size: 14px;
     color: var(--muted);
-    margin-bottom: 16px;
+    margin-bottom: 15px;
   }
   .hero-text p {
     color: var(--ink-2);
@@ -97,8 +94,8 @@
     background: var(--tint);
     border-left: 2.5px solid var(--link);
     padding: 9px 14px;
-    margin: 14px 0 16px;
-    font-size: 14.5px;
+    margin: 14px 0 15px;
+    font-size: 14px;
     color: var(--ink-2);
   }
   .social-row {
@@ -106,10 +103,10 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 10px;
-    font-size: 14.5px;
+    font-size: 14px;
     color: var(--muted);
   }
-  .social-row .sep { color: #cbd2d9; user-select: none; }
+  .social-row .sep { color: #d1d5db; user-select: none; }
 
   .portrait-col {
     display: flex;
@@ -117,16 +114,16 @@
     align-items: center;
     gap: 7px;
     flex-shrink: 0;
-    margin-top: 4px;
+    margin-top: 2px;
   }
   .portrait-wrap {
     position: relative;
-    width: 184px;
-    height: 184px;
+    width: 176px;
+    height: 176px;
     border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
-    background: #f5f5f5;
+    background: #f3f4f6;
   }
   .portrait-wrap img {
     position: absolute;
@@ -134,46 +131,99 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity .3s ease;
+    transition: opacity .28s ease;
   }
   .portrait-wrap .main { opacity: 1; }
   .portrait-wrap .cat  { opacity: 0; }
   .portrait-wrap.revealed .main { opacity: 0; }
   .portrait-wrap.revealed .cat  { opacity: 1; }
-  .cat-hint { font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .cat-hint { font-size: 12px; color: var(--muted); cursor: pointer; }
   .cat-hint:hover { color: var(--ink); }
 
   /* Sections */
-  section { margin-top: 40px; scroll-margin-top: 24px; }
+  section { margin-top: 38px; scroll-margin-top: 24px; }
   .sec-bar {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    padding-bottom: 7px;
-    margin-bottom: 16px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
     border-bottom: 1px solid var(--line);
   }
   h2 {
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: -.01em;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.015em;
     color: var(--ink);
   }
 
-  /* Quiet text filter tabs */
-  .filter-bar {
-    display: flex;
-    gap: 16px;
-    font-size: 14px;
+  /* News */
+  .news { list-style: none; }
+  .news li {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 14px;
+    padding: 4.5px 0;
+    font-size: 14.3px;
+    color: var(--ink-2);
   }
+  .news .date {
+    color: var(--muted);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    padding-top: 1px;
+  }
+  .news .old { display: none; }
+  .news.expanded .old { display: grid; }
+  .more-btn {
+    margin-top: 8px;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0;
+  }
+  .more-btn:hover { color: var(--link); text-decoration: underline; }
+
+  /* Experience */
+  .exp { list-style: none; }
+  .exp li {
+    display: grid;
+    grid-template-columns: 134px 22px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 7px 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .exp li:last-child { border-bottom: none; }
+  .exp .date {
+    color: var(--muted);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+  .exp .logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin-top: 2px;
+    border-radius: 3px;
+  }
+  .exp .role { font-size: 14.5px; color: var(--ink); }
+  .exp .detail { font-size: 13.5px; color: var(--muted); }
+
+  /* Filter tabs */
+  .filter-bar { display: flex; gap: 16px; font-size: 13.5px; }
   .filter-bar button {
     border: 0;
     background: none;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--muted);
     cursor: pointer;
     padding: 0 0 2px;
@@ -187,41 +237,38 @@
     border-bottom-color: var(--ink);
   }
 
-  /* Selected Publications — open borderless two-column layout */
-  .pub-group { margin-bottom: 24px; }
-  .pub-group:last-of-type { margin-bottom: 8px; }
+  /* Selected Publications — zero-margin full-bleed figures */
+  .pub-group { margin-bottom: 22px; }
+  .pub-group:last-of-type { margin-bottom: 6px; }
   .group-title {
-    font-family: var(--serif);
-    font-size: 16.5px;
-    font-style: italic;
-    font-weight: 500;
-    color: var(--ink-2);
-    margin: 18px 0 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .01em;
+    margin: 16px 0 6px;
   }
   .pubs { list-style: none; }
   .pubs li {
     display: grid;
-    grid-template-columns: 196px 1fr;
+    grid-template-columns: 210px 1fr;
     gap: 22px;
-    align-items: start;
+    align-items: center;
     padding: 15px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid #f3f4f6;
   }
   .pubs li:last-child { border-bottom: none; }
   .pubs .thumb {
-    width: 196px;
-    height: 116px;
-    object-fit: contain;
-    background: #fff;
-    border: 1px solid #eceff3;
-    border-radius: 4px;
-    padding: 3px;
+    width: 210px;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 5px;
     display: block;
-    transition: transform .18s ease;
+    background: #fff;
   }
-  .pubs li:hover .thumb { transform: scale(1.015); }
   .pubs .title {
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 1.38;
     margin-bottom: 3px;
@@ -229,8 +276,8 @@
   .pubs .title a { color: var(--ink); }
   .pubs .title a:hover { color: var(--link); }
   .pubs .authors {
-    font-size: 14.5px;
-    color: var(--ink-2);
+    font-size: 13.8px;
+    color: var(--muted);
     line-height: 1.48;
   }
   .pubs .me {
@@ -238,104 +285,41 @@
     font-weight: 600;
   }
   .pubs .venue {
-    font-size: 14.5px;
-    font-style: italic;
-    color: var(--muted);
+    font-size: 13.8px;
+    color: var(--ink-2);
     margin: 3px 0 5px;
   }
-  .pubs .venue strong {
-    font-style: italic;
-    color: var(--ink);
-    font-weight: 600;
-  }
+  .pubs .venue strong { color: var(--ink); font-weight: 600; }
   .pubs .links {
-    font-size: 14px;
-    color: #cbd2d9;
+    font-size: 13.5px;
+    color: #d1d5db;
   }
   .pubs .links a { color: var(--link); }
   .pubs .links .sep { margin: 0 6px; user-select: none; }
   .scholar-note {
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--muted);
     margin-top: 8px;
   }
-
-  /* News */
-  .news { list-style: none; }
-  .news li {
-    display: grid;
-    grid-template-columns: 76px 1fr;
-    gap: 14px;
-    padding: 5px 0;
-    font-size: 14.8px;
-    color: var(--ink-2);
-  }
-  .news .date {
-    color: var(--muted);
-    font-size: 13.8px;
-    font-variant-numeric: tabular-nums;
-    padding-top: 1px;
-  }
-  .news .old { display: none; }
-  .news.expanded .old { display: grid; }
-  .more-btn {
-    margin-top: 8px;
-    border: 0;
-    background: none;
-    font-family: inherit;
-    font-size: 14px;
-    color: var(--muted);
-    cursor: pointer;
-    padding: 0;
-  }
-  .more-btn:hover { color: var(--link); text-decoration: underline; }
-
-  /* Experience */
-  .exp { list-style: none; }
-  .exp li {
-    display: grid;
-    grid-template-columns: 138px 24px 1fr;
-    gap: 12px;
-    align-items: start;
-    padding: 8px 0;
-    border-bottom: 1px solid #f2f4f7;
-  }
-  .exp li:last-child { border-bottom: none; }
-  .exp .date {
-    color: var(--muted);
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
-    padding-top: 2px;
-    white-space: nowrap;
-  }
-  .exp .logo {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-    margin-top: 2px;
-    border-radius: 3px;
-  }
-  .exp .role { font-size: 15px; color: var(--ink); }
-  .exp .detail { font-size: 14px; color: var(--muted); }
 
   /* Service & Misc */
-  .plain-p { color: var(--ink-2); margin-bottom: 8px; }
-  .misc { list-style: none; color: var(--ink-2); }
+  .plain-p { color: var(--ink-2); margin-bottom: 8px; font-size: 14.3px; }
+  .misc { list-style: none; color: var(--ink-2); font-size: 14.3px; }
   .misc li { padding: 2px 0; }
 
   footer {
-    margin-top: 56px;
+    margin-top: 52px;
     padding-top: 14px;
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    font-size: 13.5px;
+    font-size: 13px;
     color: var(--muted);
   }
 
-  /* Pudding cat lightbox */
+  /* Pudding lightbox */
   .cat-modal {
     position: fixed;
     inset: 0;
@@ -389,11 +373,11 @@
 
   @media (max-width: 680px) {
     body { padding: 20px 18px 52px; }
-    .hero { flex-direction: column-reverse; gap: 20px; }
-    .portrait-wrap { width: 148px; height: 148px; }
+    .hero { flex-direction: column-reverse; gap: 18px; }
+    .portrait-wrap { width: 144px; height: 144px; }
     .pubs li { grid-template-columns: 1fr; gap: 10px; }
-    .pubs .thumb { width: 100%; height: auto; max-height: 185px; }
-    .exp li { grid-template-columns: 24px 1fr; }
+    .pubs .thumb { width: 100%; }
+    .exp li { grid-template-columns: 22px 1fr; }
     .exp .date { grid-column: 1 / -1; }
     .news li { grid-template-columns: 1fr; gap: 1px; }
   }
@@ -405,8 +389,8 @@
   <a class="site-name" href="#">Haotian Xue</a>
   <div class="nav-links">
     <a href="#news-sec">News</a>
-    <a href="#publications">Publications</a>
     <a href="#experience">Experience</a>
+    <a href="#publications">Publications</a>
     <a href="#service">Service</a>
     <a href="static/docs/cv.pdf">CV</a>
   </div>
@@ -472,6 +456,55 @@
   <button class="more-btn" id="newsMore" type="button">Show older news</button>
 </section>
 
+<!-- Experience (before Publications) -->
+<section id="experience">
+  <div class="sec-bar">
+    <h2>Experience</h2>
+  </div>
+  <ul class="exp">
+    <li>
+      <span class="date">2026.5 – present</span>
+      <img class="logo" src="static/image/logos/meta.jpg" alt="Meta" />
+      <div>
+        <div class="role"><strong>Research Intern</strong>, Meta Superintelligence Labs / Reality Labs</div>
+        <div class="detail">World models, robot policy improvement with coding agents (Patch Your Policy), and VLM data pipelines</div>
+      </div>
+    </li>
+    <li>
+      <span class="date">2025.5 – 2025.11</span>
+      <img class="logo" src="static/image/logos/Adobe_Firefly_Logo.svg.png" alt="Adobe Firefly" />
+      <div>
+        <div class="role"><strong>Machine Learning Researcher</strong>, Adobe Firefly</div>
+        <div class="detail">Distillation and motion post-training for video diffusion models (MoGAN)</div>
+      </div>
+    </li>
+    <li>
+      <span class="date">2024.5 – 2024.8</span>
+      <img class="logo" src="static/image/logos/235_Nvidia_logo-512.webp" alt="NVIDIA" />
+      <div>
+        <div class="role"><strong>Research Intern</strong>, <a href="https://research.nvidia.com/labs/dir/">NVIDIA Research (Deep Imagination Research)</a></div>
+        <div class="detail">Visual grounding and embodied reasoning for vision-language models (Point-It-Out)</div>
+      </div>
+    </li>
+    <li>
+      <span class="date">2021.9 – 2022.12</span>
+      <img class="logo" src="static/image/logos/mit.png" alt="MIT CSAIL" />
+      <div>
+        <div class="role"><strong>Visiting Research Intern</strong>, MIT CSAIL</div>
+        <div class="detail">Learning 3D intuitive physics from video (3D-IntPhys)</div>
+      </div>
+    </li>
+    <li>
+      <span class="date">2021.9 – 2021.12</span>
+      <img class="logo" src="static/image/logos/microsoft.png" alt="Microsoft Research Asia" />
+      <div>
+        <div class="role"><strong>Research Intern</strong>, Microsoft Research Asia</div>
+        <div class="detail">Large-scale pre-training for document AI</div>
+      </div>
+    </li>
+  </ul>
+</section>
+
 <!-- Selected Publications -->
 <section id="publications">
   <div class="sec-bar">
@@ -482,6 +515,7 @@
       <button data-f="safety">Safe AI</button>
     </div>
   </div>
+  <p class="scholar-note" style="margin-top:0;margin-bottom:14px">* equal contribution. Full publication list on <a href="https://scholar.google.com/citations?hl=en&user=wnweG9UAAAAJ">Google Scholar</a>.</p>
 
   <!-- Track 1 -->
   <div class="pub-group" data-group="world">
@@ -621,57 +655,6 @@
 
     </ul>
   </div>
-
-  <p class="scholar-note">* equal contribution. Full publication list on <a href="https://scholar.google.com/citations?hl=en&user=wnweG9UAAAAJ">Google Scholar</a>.</p>
-</section>
-
-<!-- Experience -->
-<section id="experience">
-  <div class="sec-bar">
-    <h2>Experience</h2>
-  </div>
-  <ul class="exp">
-    <li>
-      <span class="date">2026.5 – present</span>
-      <img class="logo" src="static/image/logos/meta.jpg" alt="Meta" />
-      <div>
-        <div class="role"><strong>Research Intern</strong>, Meta Superintelligence Labs / Reality Labs</div>
-        <div class="detail">World models, robot policy improvement with coding agents (Patch Your Policy), and VLM data pipelines</div>
-      </div>
-    </li>
-    <li>
-      <span class="date">2025.5 – 2025.11</span>
-      <img class="logo" src="static/image/logos/Adobe_Firefly_Logo.svg.png" alt="Adobe Firefly" />
-      <div>
-        <div class="role"><strong>Machine Learning Researcher</strong>, Adobe Firefly</div>
-        <div class="detail">Distillation and motion post-training for video diffusion models (MoGAN)</div>
-      </div>
-    </li>
-    <li>
-      <span class="date">2024.5 – 2024.8</span>
-      <img class="logo" src="static/image/logos/235_Nvidia_logo-512.webp" alt="NVIDIA" />
-      <div>
-        <div class="role"><strong>Research Intern</strong>, <a href="https://research.nvidia.com/labs/dir/">NVIDIA Research (Deep Imagination Research)</a></div>
-        <div class="detail">Visual grounding and embodied reasoning for vision-language models (Point-It-Out)</div>
-      </div>
-    </li>
-    <li>
-      <span class="date">2021.9 – 2022.12</span>
-      <img class="logo" src="static/image/logos/mit.png" alt="MIT CSAIL" />
-      <div>
-        <div class="role"><strong>Visiting Research Intern</strong>, MIT CSAIL</div>
-        <div class="detail">Learning 3D intuitive physics from video (3D-IntPhys)</div>
-      </div>
-    </li>
-    <li>
-      <span class="date">2021.9 – 2021.12</span>
-      <img class="logo" src="static/image/logos/microsoft.png" alt="Microsoft Research Asia" />
-      <div>
-        <div class="role"><strong>Research Intern</strong>, Microsoft Research Asia</div>
-        <div class="detail">Large-scale pre-training for document AI</div>
-      </div>
-    </li>
-  </ul>
 </section>
 
 <!-- Service & Miscellaneous -->
