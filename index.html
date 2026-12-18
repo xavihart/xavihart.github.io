@@ -8,23 +8,25 @@
 <link rel="shortcut icon" href="static/image/logos/georgia-tech-yellow-jackets-ncaa-logo-sticker-5145-756891.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --ink:    #111827;
-    --ink-2:  #374151;
-    --muted:  #6b7280;
-    --line:   #e5e7eb;
-    --link:   #1d4ed8;
-    --link-h: #1e3a8a;
-    --tint:   #f8fafc;
-    --sans:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --ink:      #111315;
+    --ink-2:    #3c4149;
+    --muted:    #6e7580;
+    --line:     #e6e8ec;
+    --accent:   #0f766e;   /* crisp geek emerald-teal (no corporate blue) */
+    --accent-h: #115e59;
+    --accent-s: #f0fdfa;
+    --tint:     #f6f8f7;
+    --sans:     "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono:     "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; background: #fff; -webkit-text-size-adjust: 100%; }
   body {
-    max-width: 900px;
+    max-width: 920px;
     margin: 0 auto;
     padding: 28px 28px 72px;
     background: #fff;
@@ -35,56 +37,56 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  a { color: var(--link); text-decoration: none; }
-  a:hover { color: var(--link-h); text-decoration: underline; text-underline-offset: 2px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-h); text-decoration: underline; text-underline-offset: 2px; }
   strong { font-weight: 600; color: var(--ink); }
 
-  /* Minimal clean top bar */
+  /* Minimal top bar */
   .topnav {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     padding-bottom: 14px;
-    margin-bottom: 36px;
+    margin-bottom: 34px;
     border-bottom: 1px solid var(--line);
   }
   .topnav .site-name {
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 600;
     color: var(--ink);
     letter-spacing: -.015em;
   }
-  .topnav .site-name:hover { text-decoration: none; color: var(--link); }
+  .topnav .site-name:hover { text-decoration: none; color: var(--accent); }
   .topnav .nav-links {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 20px;
-    font-size: 14px;
+    font-size: 13.8px;
   }
   .topnav .nav-links a { color: var(--muted); }
   .topnav .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
-  /* Hero: bio left, portrait right */
+  /* Hero: concise bio left, portrait right */
   .hero {
     display: flex;
     gap: 40px;
     align-items: flex-start;
-    margin-bottom: 32px;
+    margin-bottom: 30px;
   }
   .hero-text { flex: 1; min-width: 0; }
   .hero-text h1 {
     font-size: 30px;
     font-weight: 700;
-    letter-spacing: -.025em;
+    letter-spacing: -.028em;
     line-height: 1.18;
     color: var(--ink);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
   .hero-text .subtitle {
-    font-size: 14px;
+    font-size: 13.8px;
     color: var(--muted);
-    margin-bottom: 15px;
+    margin-bottom: 14px;
   }
   .hero-text p {
     color: var(--ink-2);
@@ -92,9 +94,9 @@
   }
   .job-note {
     background: var(--tint);
-    border-left: 2.5px solid var(--link);
+    border-left: 2.5px solid var(--accent);
     padding: 9px 14px;
-    margin: 14px 0 15px;
+    margin: 12px 0 14px;
     font-size: 14px;
     color: var(--ink-2);
   }
@@ -112,14 +114,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     flex-shrink: 0;
     margin-top: 2px;
   }
   .portrait-wrap {
     position: relative;
-    width: 176px;
-    height: 176px;
+    width: 170px;
+    height: 170px;
     border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
@@ -131,14 +133,14 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity .28s ease;
+    transition: opacity .24s ease;
   }
   .portrait-wrap .main { opacity: 1; }
   .portrait-wrap .cat  { opacity: 0; }
   .portrait-wrap.revealed .main { opacity: 0; }
   .portrait-wrap.revealed .cat  { opacity: 1; }
   .cat-hint { font-size: 12px; color: var(--muted); cursor: pointer; }
-  .cat-hint:hover { color: var(--ink); }
+  .cat-hint:hover { color: var(--accent); }
 
   /* Sections */
   section { margin-top: 38px; scroll-margin-top: 24px; }
@@ -159,7 +161,7 @@
     color: var(--ink);
   }
 
-  /* News */
+  /* News (5 most recent visible) */
   .news { list-style: none; }
   .news li {
     display: grid;
@@ -170,10 +172,10 @@
     color: var(--ink-2);
   }
   .news .date {
+    font-family: var(--mono);
     color: var(--muted);
-    font-size: 13.5px;
-    font-variant-numeric: tabular-nums;
-    padding-top: 1px;
+    font-size: 12.5px;
+    padding-top: 2px;
   }
   .news .old { display: none; }
   .news.expanded .old { display: grid; }
@@ -187,35 +189,94 @@
     cursor: pointer;
     padding: 0;
   }
-  .more-btn:hover { color: var(--link); text-decoration: underline; }
+  .more-btn:hover { color: var(--accent); text-decoration: underline; }
 
-  /* Experience */
-  .exp { list-style: none; }
-  .exp li {
-    display: grid;
-    grid-template-columns: 134px 22px 1fr;
-    gap: 12px;
-    align-items: start;
-    padding: 7px 0;
-    border-bottom: 1px solid #f3f4f6;
+  /* Horizontal Left-to-Right Experience Timeline */
+  .htimeline-wrap {
+    overflow-x: auto;
+    padding: 8px 0 6px;
+    scrollbar-width: thin;
   }
-  .exp li:last-child { border-bottom: none; }
-  .exp .date {
+  .htimeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(150px, 1fr));
+    gap: 14px;
+    list-style: none;
+    min-width: 780px;
+    padding-top: 4px;
+  }
+  /* Continuous horizontal rail connecting all nodes */
+  .htimeline::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 43px;
+    height: 1.5px;
+    background: var(--line);
+    z-index: 0;
+  }
+  .htimeline li {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .tl-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    margin-bottom: 6px;
+  }
+  .tl-logo {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .tl-date {
+    font-family: var(--mono);
+    font-size: 11.5px;
     color: var(--muted);
-    font-size: 13.5px;
-    font-variant-numeric: tabular-nums;
-    padding-top: 2px;
     white-space: nowrap;
   }
-  .exp .logo {
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
-    margin-top: 2px;
-    border-radius: 3px;
+  .tl-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid #9ca3af;
+    margin: 0 0 11px 16px;
   }
-  .exp .role { font-size: 14.5px; color: var(--ink); }
-  .exp .detail { font-size: 13.5px; color: var(--muted); }
+  .htimeline li.now .tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, .16);
+  }
+  .tl-org {
+    font-size: 13.8px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  .tl-org a { color: var(--ink); }
+  .tl-org a:hover { color: var(--accent); }
+  .tl-role {
+    font-size: 12.8px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+  .tl-detail {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.42;
+  }
 
   /* Filter tabs */
   .filter-bar { display: flex; gap: 16px; font-size: 13.5px; }
@@ -234,10 +295,10 @@
   .filter-bar button.on {
     color: var(--ink);
     font-weight: 600;
-    border-bottom-color: var(--ink);
+    border-bottom-color: var(--accent);
   }
 
-  /* Selected Publications — zero-margin full-bleed figures */
+  /* Selected Publications — zero-margin full-bleed figures & GIFs */
   .pub-group { margin-bottom: 22px; }
   .pub-group:last-of-type { margin-bottom: 6px; }
   .group-title {
@@ -245,20 +306,20 @@
     font-weight: 600;
     color: var(--muted);
     letter-spacing: .01em;
-    margin: 16px 0 6px;
+    margin: 14px 0 6px;
   }
   .pubs { list-style: none; }
   .pubs li {
     display: grid;
-    grid-template-columns: 210px 1fr;
+    grid-template-columns: 220px 1fr;
     gap: 22px;
     align-items: center;
     padding: 15px 0;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid #f1f3f5;
   }
   .pubs li:last-child { border-bottom: none; }
   .pubs .thumb {
-    width: 210px;
+    width: 220px;
     height: auto;
     padding: 0;
     margin: 0;
@@ -274,7 +335,7 @@
     margin-bottom: 3px;
   }
   .pubs .title a { color: var(--ink); }
-  .pubs .title a:hover { color: var(--link); }
+  .pubs .title a:hover { color: var(--accent); }
   .pubs .authors {
     font-size: 13.8px;
     color: var(--muted);
@@ -294,12 +355,12 @@
     font-size: 13.5px;
     color: #d1d5db;
   }
-  .pubs .links a { color: var(--link); }
+  .pubs .links a { color: var(--accent); }
   .pubs .links .sep { margin: 0 6px; user-select: none; }
   .scholar-note {
     font-size: 13.5px;
     color: var(--muted);
-    margin-top: 8px;
+    margin: 0 0 12px;
   }
 
   /* Service & Misc */
@@ -319,67 +380,92 @@
     color: var(--muted);
   }
 
-  /* Pudding lightbox */
+  /* Instant zero-latency Pudding lightbox */
   .cat-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, .55);
+    background: rgba(10, 12, 14, .62);
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity .2s;
+    transition: opacity .16s;
     z-index: 100;
   }
   .cat-modal.open { opacity: 1; pointer-events: all; }
   .cat-window {
     background: #fff;
-    border-radius: 8px;
-    padding: 18px;
+    border-radius: 10px;
+    padding: 16px;
     max-width: 560px;
-    width: calc(100% - 40px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+    width: calc(100% - 36px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .28);
   }
-  .cat-window img {
+  .cat-stage {
+    position: relative;
     width: 100%;
-    max-height: 440px;
-    object-fit: contain;
-    border-radius: 4px;
-    transition: opacity .2s;
+    height: 410px;
+    background: #f5f6f7;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .cat-window img.fade { opacity: 0; }
+  .cat-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .cat-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .cat-dots button {
+    width: 24px;
+    height: 5px;
+    border-radius: 99px;
+    border: 0;
+    background: #e2e5e9;
+    cursor: pointer;
+    padding: 0;
+    transition: background .12s;
+  }
+  .cat-dots button.on { background: var(--accent); }
   .cat-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 12px;
-    font-size: 14px;
+    margin-top: 10px;
+    font-size: 13.8px;
   }
   .cat-nav { display: flex; align-items: center; gap: 8px; }
   .cat-nav button, .cat-close {
     font: inherit;
     font-size: 13px;
-    padding: 4px 10px;
+    padding: 4px 11px;
     border: 1px solid var(--line);
     background: #fff;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
     color: var(--ink);
   }
-  .cat-nav button:hover, .cat-close:hover { border-color: var(--ink); }
+  .cat-nav button:hover, .cat-close:hover { border-color: var(--accent); color: var(--accent); }
   .cat-nav button:disabled { opacity: .35; cursor: default; }
-  .cat-counter { color: var(--muted); font-size: 13px; min-width: 38px; text-align: center; }
+  .cat-counter { font-family: var(--mono); color: var(--muted); font-size: 12.5px; min-width: 42px; text-align: center; }
 
   @media (max-width: 680px) {
     body { padding: 20px 18px 52px; }
     .hero { flex-direction: column-reverse; gap: 18px; }
-    .portrait-wrap { width: 144px; height: 144px; }
+    .portrait-wrap { width: 140px; height: 140px; }
     .pubs li { grid-template-columns: 1fr; gap: 10px; }
     .pubs .thumb { width: 100%; }
-    .exp li { grid-template-columns: 22px 1fr; }
-    .exp .date { grid-column: 1 / -1; }
     .news li { grid-template-columns: 1fr; gap: 1px; }
+    .cat-stage { height: 300px; }
   }
 </style>
 </head>
@@ -402,10 +488,10 @@
     <h1>Haotian Xue</h1>
     <div class="subtitle">薛昊天 &nbsp;·&nbsp; /haʊtiˈæn ʃweɪ/ &nbsp;·&nbsp; Ph.D. Student in Machine Learning, <a href="https://ml.gatech.edu/">Georgia Tech</a></div>
     <p>
-      I am a final-year Ph.D. student in Machine Learning at Georgia Institute of Technology, advised by <a href="https://yongxin.ae.gatech.edu/">Yongxin Chen</a>. My research focuses on <strong>Generative AI</strong> and <strong>Physical AI</strong>, spanning video diffusion and post-training, dynamics-aware video world models, world action models and robot policy improvement, multimodal LLMs, and AI safety. Previously, I received my B.E. in Computer Science (Zhiyuan Honors Program) from Shanghai Jiao Tong University in 2022.
+      I am a final-year Ph.D. student at Georgia Tech, advised by <a href="https://yongxin.ae.gatech.edu/">Yongxin Chen</a>. I work on Generative AI and Physical AI, including video diffusion, world models, robot policy learning, and AI safety. Previously, I received my B.E. in Computer Science (Zhiyuan Honors Program) from Shanghai Jiao Tong University.
     </p>
     <div class="job-note">
-      I am graduating in <strong>2027</strong> and actively seeking full-time <strong>Research Scientist / Research Engineer / MTS</strong> roles in Generative AI, Physical AI, and Robotics. Feel free to reach out at <a href="mailto:htxue.ai@gatech.edu">htxue.ai@gatech.edu</a>.
+      Graduating in <strong>2027</strong> and actively seeking full-time <strong>Research Scientist / Research Engineer / MTS</strong> roles in Generative AI, Physical AI, and Robotics. Reach out at <a href="mailto:htxue.ai@gatech.edu">htxue.ai@gatech.edu</a>.
     </div>
     <div class="social-row">
       <a href="mailto:htxue.ai@gatech.edu">Email</a><span class="sep">/</span>
@@ -419,13 +505,13 @@
   <div class="portrait-col">
     <div class="portrait-wrap" id="portrait" title="Click to meet my cat Pudding">
       <img class="main" src="static/image/photos/haotian_2026.png" alt="Haotian Xue" />
-      <img class="cat"  src="static/image/photos/pudding/pudding1.png" alt="Pudding the cat" />
+      <img class="cat"  src="static/image/photos/pudding/p1.jpg" alt="Pudding the cat" />
     </div>
     <div class="cat-hint" id="catHint">meet my cat 🐱</div>
   </div>
 </header>
 
-<!-- News -->
+<!-- News (5 most recent visible by default) -->
 <section id="news-sec">
   <div class="sec-bar">
     <h2>News</h2>
@@ -436,8 +522,8 @@
     <li><span class="date">2026-09</span><span>Our <a href="https://arxiv.org/abs/2609.05503">survey on adversarial attacks and defenses for diffusion models</a> was accepted to an ECCV 2026 workshop.</span></li>
     <li><span class="date">2026-07</span><span>Released <a href="https://arxiv.org/abs/2607.03461">WorldBagel</a>, unified multimodal models for vision-language-action-world modeling.</span></li>
     <li><span class="date">2026-06</span><span><a href="https://xavihart.github.io/mogan/">MoGAN</a> accepted to <strong>ECCV 2026</strong>.</span></li>
-    <li><span class="date">2026-05</span><span>Released <a href="https://xavihart.github.io/ACWM-Phys">ACWM-Phys</a>, a physics-rich benchmark for action-conditioned video world models.</span></li>
-    <li><span class="date">2026-04</span><span><a href="https://github.com/xavihart/PIO">PIO-Bench</a> accepted to <strong>TMLR 2026</strong>; released <a href="https://immune2v.github.io/">Immune2V</a>; joined Meta Superintelligence Labs.</span></li>
+    <li class="old"><span class="date">2026-05</span><span>Released <a href="https://xavihart.github.io/ACWM-Phys">ACWM-Phys</a>, a physics-rich benchmark for action-conditioned video world models.</span></li>
+    <li class="old"><span class="date">2026-04</span><span><a href="https://github.com/xavihart/PIO">PIO-Bench</a> accepted to <strong>TMLR 2026</strong>; released <a href="https://immune2v.github.io/">Immune2V</a>; joined Meta Superintelligence Labs.</span></li>
     <li class="old"><span class="date">2026-01</span><span>LapFlow accepted to ICLR 2026.</span></li>
     <li class="old"><span class="date">2025-10</span><span>Released <a href="https://xavihart.github.io/mogan/">MoGAN</a>, post-training for motion quality in few-step video diffusion.</span></li>
     <li class="old"><span class="date">2025-09</span><span>Released <a href="https://github.com/xavihart/PIO">PIO-Bench</a>, a visual-grounding-centric benchmark for embodied VLM reasoning.</span></li>
@@ -456,53 +542,65 @@
   <button class="more-btn" id="newsMore" type="button">Show older news</button>
 </section>
 
-<!-- Experience (before Publications) -->
+<!-- Horizontal Left-to-Right Experience Timeline -->
 <section id="experience">
   <div class="sec-bar">
     <h2>Experience</h2>
   </div>
-  <ul class="exp">
-    <li>
-      <span class="date">2026.5 – present</span>
-      <img class="logo" src="static/image/logos/meta.jpg" alt="Meta" />
-      <div>
-        <div class="role"><strong>Research Intern</strong>, Meta Superintelligence Labs / Reality Labs</div>
-        <div class="detail">World models, robot policy improvement with coding agents (Patch Your Policy), and VLM data pipelines</div>
-      </div>
-    </li>
-    <li>
-      <span class="date">2025.5 – 2025.11</span>
-      <img class="logo" src="static/image/logos/Adobe_Firefly_Logo.svg.png" alt="Adobe Firefly" />
-      <div>
-        <div class="role"><strong>Machine Learning Researcher</strong>, Adobe Firefly</div>
-        <div class="detail">Distillation and motion post-training for video diffusion models (MoGAN)</div>
-      </div>
-    </li>
-    <li>
-      <span class="date">2024.5 – 2024.8</span>
-      <img class="logo" src="static/image/logos/235_Nvidia_logo-512.webp" alt="NVIDIA" />
-      <div>
-        <div class="role"><strong>Research Intern</strong>, <a href="https://research.nvidia.com/labs/dir/">NVIDIA Research (Deep Imagination Research)</a></div>
-        <div class="detail">Visual grounding and embodied reasoning for vision-language models (Point-It-Out)</div>
-      </div>
-    </li>
-    <li>
-      <span class="date">2021.9 – 2022.12</span>
-      <img class="logo" src="static/image/logos/mit.png" alt="MIT CSAIL" />
-      <div>
-        <div class="role"><strong>Visiting Research Intern</strong>, MIT CSAIL</div>
-        <div class="detail">Learning 3D intuitive physics from video (3D-IntPhys)</div>
-      </div>
-    </li>
-    <li>
-      <span class="date">2021.9 – 2021.12</span>
-      <img class="logo" src="static/image/logos/microsoft.png" alt="Microsoft Research Asia" />
-      <div>
-        <div class="role"><strong>Research Intern</strong>, Microsoft Research Asia</div>
-        <div class="detail">Large-scale pre-training for document AI</div>
-      </div>
-    </li>
-  </ul>
+  <div class="htimeline-wrap">
+    <ol class="htimeline">
+      <li>
+        <div class="tl-top">
+          <img class="tl-logo" src="static/image/logos/microsoft.png" alt="Microsoft Research Asia" />
+          <span class="tl-date">2021.09–12</span>
+        </div>
+        <span class="tl-dot"></span>
+        <div class="tl-org">MSRA</div>
+        <div class="tl-role">Research Intern</div>
+        <div class="tl-detail">Large-scale pre-training for document AI</div>
+      </li>
+      <li>
+        <div class="tl-top">
+          <img class="tl-logo" src="static/image/logos/mit.png" alt="MIT CSAIL" />
+          <span class="tl-date">2021.09–22.12</span>
+        </div>
+        <span class="tl-dot"></span>
+        <div class="tl-org">MIT CSAIL</div>
+        <div class="tl-role">Visiting Intern</div>
+        <div class="tl-detail">3D intuitive physics from video (3D-IntPhys)</div>
+      </li>
+      <li>
+        <div class="tl-top">
+          <img class="tl-logo" src="static/image/logos/235_Nvidia_logo-512.webp" alt="NVIDIA" />
+          <span class="tl-date">2024.05–08</span>
+        </div>
+        <span class="tl-dot"></span>
+        <div class="tl-org"><a href="https://research.nvidia.com/labs/dir/">NVIDIA Research</a></div>
+        <div class="tl-role">Research Intern</div>
+        <div class="tl-detail">Embodied VLM visual grounding (Point-It-Out)</div>
+      </li>
+      <li>
+        <div class="tl-top">
+          <img class="tl-logo" src="static/image/logos/Adobe_Firefly_Logo.svg.png" alt="Adobe Firefly" />
+          <span class="tl-date">2025.05–11</span>
+        </div>
+        <span class="tl-dot"></span>
+        <div class="tl-org">Adobe Firefly</div>
+        <div class="tl-role">ML Researcher</div>
+        <div class="tl-detail">Few-step video diffusion post-training (MoGAN)</div>
+      </li>
+      <li class="now">
+        <div class="tl-top">
+          <img class="tl-logo" src="static/image/logos/meta.jpg" alt="Meta" />
+          <span class="tl-date">2026.05–2026.12</span>
+        </div>
+        <span class="tl-dot"></span>
+        <div class="tl-org">Meta MSL / RL</div>
+        <div class="tl-role">Research Intern</div>
+        <div class="tl-detail">World models &amp; Patch Your Policy</div>
+      </li>
+    </ol>
+  </div>
 </section>
 
 <!-- Selected Publications -->
@@ -515,7 +613,7 @@
       <button data-f="safety">Safe AI</button>
     </div>
   </div>
-  <p class="scholar-note" style="margin-top:0;margin-bottom:14px">* equal contribution. Full publication list on <a href="https://scholar.google.com/citations?hl=en&user=wnweG9UAAAAJ">Google Scholar</a>.</p>
+  <p class="scholar-note">* equal contribution. Full publication list on <a href="https://scholar.google.com/citations?hl=en&user=wnweG9UAAAAJ">Google Scholar</a>.</p>
 
   <!-- Track 1 -->
   <div class="pub-group" data-group="world">
@@ -523,11 +621,11 @@
     <ul class="pubs">
 
       <li>
-        <img class="thumb" src="static/image/thumbs/cat.png" alt="CAT" />
+        <img class="thumb" src="static/image/thumbs/cat.gif" alt="CAT" />
         <div>
           <div class="title"><a href="https://xavihart.github.io/CAT/">Control-Aware Tokenization for Video World Models of Physical Interaction</a></div>
           <div class="authors"><span class="me">Haotian Xue</span>, Lama Moukheiber, Yongxin Chen</div>
-          <div class="venue">arXiv preprint arXiv:2612.28335, 2026</div>
+          <div class="venue">arXiv 2026</div>
           <div class="links">
             <a href="https://arxiv.org/abs/2612.28335">arXiv</a><span class="sep">/</span>
             <a href="https://xavihart.github.io/CAT/">project</a><span class="sep">/</span>
@@ -537,7 +635,7 @@
       </li>
 
       <li>
-        <img class="thumb" src="static/image/thumbs/patch-your-policy.svg" alt="Patch Your Policy" />
+        <img class="thumb" src="static/image/thumbs/patch-your-policy.gif" alt="Patch Your Policy" />
         <div>
           <div class="title"><a href="https://xavihart.github.io/patch_your_policy/">Patch Your Policy: From Failure Diagnosis to Robot Policy Improvement with Coding Agents</a></div>
           <div class="authors"><span class="me">Haotian Xue</span>, Zeqi Gu, Xiaodong Wang, Jia-Wei Liu</div>
@@ -550,7 +648,7 @@
       </li>
 
       <li>
-        <img class="thumb" src="static/image/thumbs/acwm-phys.png" alt="ACWM-Phys" />
+        <img class="thumb" src="static/image/thumbs/acwm-phys.gif" alt="ACWM-Phys" />
         <div>
           <div class="title"><a href="https://xavihart.github.io/ACWM-Phys">ACWM-Phys: Investigating Generalized Physical Interaction in Action-Conditioned Video World Models</a></div>
           <div class="authors"><span class="me">Haotian Xue</span>, Yipu Chen*, Liqian Ma*, Zelin Zhao, Lama Moukheiber, Yuchen Zhu, Yongxin Chen</div>
@@ -564,7 +662,7 @@
       </li>
 
       <li>
-        <img class="thumb" src="static/image/thumbs/mogan.jpg" alt="MoGAN" />
+        <img class="thumb" src="static/image/thumbs/mogan.gif" alt="MoGAN" />
         <div>
           <div class="title"><a href="https://xavihart.github.io/mogan/">MoGAN: Improving Motion Quality in Video Diffusion via Few-Step Motion Adversarial Post-Training</a></div>
           <div class="authors"><span class="me">Haotian Xue</span>, Qi Chen, Zhonghao Wang, Xun Huang, Eli Shechtman, Jinrong Xie, Yongxin Chen</div>
@@ -599,7 +697,7 @@
     <ul class="pubs">
 
       <li>
-        <img class="thumb" src="static/image/thumbs/immune2v.jpg" alt="Immune2V" />
+        <img class="thumb" src="static/image/thumbs/immune2v.gif" alt="Immune2V" />
         <div>
           <div class="title"><a href="https://immune2v.github.io/">Immune2V: Image Immunization Against Dual-Stream Image-to-Video Generation</a></div>
           <div class="authors">Zeqian Long*, Ozgur Kara*, <span class="me">Haotian Xue*</span>, Yongxin Chen, James M. Rehg</div>
@@ -613,7 +711,7 @@
       </li>
 
       <li>
-        <img class="thumb" src="static/image/thumbs/dp-attacker.jpg" alt="DP-Attacker" />
+        <img class="thumb" src="static/image/thumbs/dp-attacker.gif" alt="DP-Attacker" />
         <div>
           <div class="title"><a href="https://sites.google.com/view/diffusion-policy-attacker/">Diffusion Policy Attacker: Crafting Adversarial Attacks for Diffusion-based Policies</a></div>
           <div class="authors">Yipu Chen*, <span class="me">Haotian Xue*</span>, Yongxin Chen</div>
@@ -628,7 +726,7 @@
       <li>
         <img class="thumb" src="static/image/thumbs/diff-protect.jpg" alt="SDS-Attack" />
         <div>
-          <div class="title"><a href="https://github.com/xavihart/Diff-Protect">Towards More Effective Protection Against Diffusion-Based Mimicry with Score Distillation (SDS-Attack)</a></div>
+          <div class="title"><a href="https://github.com/xavihart/Diff-Protect">Towards More Effective Protection Against Diffusion-Based Mimicry with Score Distillation</a></div>
           <div class="authors"><span class="me">Haotian Xue</span>, Chumeng Liang*, Xiaoyu Wu*, Yongxin Chen</div>
           <div class="venue"><strong>ICLR 2024</strong></div>
           <div class="links">
@@ -642,7 +740,7 @@
       <li>
         <img class="thumb" src="static/image/thumbs/diff-pgd.png" alt="Diff-PGD" />
         <div>
-          <div class="title"><a href="https://github.com/xavihart/Diff-PGD">Diffusion-Based Adversarial Sample Generation for Improved Stealthiness and Controllability (Diff-PGD)</a></div>
+          <div class="title"><a href="https://github.com/xavihart/Diff-PGD">Diffusion-Based Adversarial Sample Generation for Improved Stealthiness and Controllability</a></div>
           <div class="authors"><span class="me">Haotian Xue</span>, Alexandre Araujo, Bin Hu, Yongxin Chen</div>
           <div class="venue"><strong>NeurIPS 2023</strong></div>
           <div class="links">
@@ -676,10 +774,11 @@
   <span>Georgia Institute of Technology</span>
 </footer>
 
-<!-- Pudding lightbox -->
+<!-- Instant zero-latency Pudding lightbox -->
 <div class="cat-modal" id="catModal">
   <div class="cat-window">
-    <img id="catImg" src="static/image/photos/pudding/pudding1.png" alt="Pudding" />
+    <div class="cat-stage"><img id="catImg" src="static/image/photos/pudding/p1.jpg" alt="Pudding" /></div>
+    <div class="cat-dots" id="catDots"></div>
     <div class="cat-footer">
       <span id="catCaption">Pudding 🐱</span>
       <div class="cat-nav">
@@ -714,49 +813,72 @@
     moreBtn.textContent = news.classList.contains("expanded") ? "Show fewer" : "Show older news";
   });
 
+  // Fast web-optimized Pudding photos (~60-139 KB each, preloaded into browser cache for 0ms switching!)
+  const PUDDING_PHOTOS = [
+    "static/image/photos/pudding/p1.jpg",
+    "static/image/photos/pudding/p2.jpg",
+    "static/image/photos/pudding/p3.jpg",
+    "static/image/photos/pudding/p4.jpg",
+    "static/image/photos/pudding/p5.jpg",
+    "static/image/photos/pudding/p6.jpg",
+    "static/image/photos/pudding/p7.jpg",
+  ];
+  let preloaded = false;
+  const cache = [];
+  function preloadCat() {
+    if (preloaded) return;
+    preloaded = true;
+    PUDDING_PHOTOS.forEach(src => {
+      const im = new Image();
+      im.decoding = "async";
+      im.src = src;
+      cache.push(im);
+    });
+  }
+  // Eagerly preload on idle or first hover so clicking next is instant
+  if ("requestIdleCallback" in window) requestIdleCallback(preloadCat);
+  else setTimeout(preloadCat, 800);
+
   const portrait = document.getElementById("portrait");
-  portrait.addEventListener("mouseenter", () => portrait.classList.add("revealed"));
+  portrait.addEventListener("mouseenter", () => { portrait.classList.add("revealed"); preloadCat(); });
   portrait.addEventListener("mouseleave", () => portrait.classList.remove("revealed"));
   portrait.addEventListener("click", openCat);
   document.getElementById("catHint").addEventListener("click", openCat);
   document.getElementById("catLink").addEventListener("click", e => { e.preventDefault(); openCat(); });
 
-  const PUDDING_PHOTOS = [
-    "static/image/photos/pudding/pudding1.png",
-    "static/image/photos/pudding/Weixin Image_20260414013420_35_17.png",
-    "static/image/photos/pudding/Weixin Image_20260414013423_36_17.png",
-    "static/image/photos/pudding/Weixin Image_20260414013435_37_17.jpg",
-    "static/image/photos/pudding/Weixin Image_20260414013440_38_17.jpg",
-    "static/image/photos/pudding/Weixin Image_20260414013445_39_17.jpg",
-    "static/image/photos/pudding/Weixin Image_20260414013453_40_17.jpg",
-  ];
   const modal   = document.getElementById("catModal");
   const catImg  = document.getElementById("catImg");
   const prevBtn = document.getElementById("catPrev");
   const nextBtn = document.getElementById("catNext");
   const counter = document.getElementById("catCounter");
+  const dotsBox = document.getElementById("catDots");
   let catIdx = 0;
 
-  function updateNav() {
-    counter.textContent = `${catIdx + 1} / ${PUDDING_PHOTOS.length}`;
-    prevBtn.disabled = catIdx === 0;
-    nextBtn.disabled = catIdx === PUDDING_PHOTOS.length - 1;
-  }
+  PUDDING_PHOTOS.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Photo ${i + 1}`);
+    b.addEventListener("click", () => showPhoto(i));
+    dotsBox.appendChild(b);
+  });
+
   function showPhoto(idx) {
-    catImg.classList.add("fade");
-    setTimeout(() => { catImg.src = PUDDING_PHOTOS[idx]; catImg.classList.remove("fade"); updateNav(); }, 150);
+    catIdx = (idx + PUDDING_PHOTOS.length) % PUDDING_PHOTOS.length;
+    catImg.src = PUDDING_PHOTOS[catIdx];
+    counter.textContent = `${catIdx + 1} / ${PUDDING_PHOTOS.length}`;
+    [...dotsBox.children].forEach((b, i) => b.classList.toggle("on", i === catIdx));
   }
-  prevBtn.addEventListener("click", () => { if (catIdx > 0) showPhoto(--catIdx); });
-  nextBtn.addEventListener("click", () => { if (catIdx < PUDDING_PHOTOS.length - 1) showPhoto(++catIdx); });
-  function openCat() { catIdx = 0; catImg.src = PUDDING_PHOTOS[0]; updateNav(); modal.classList.add("open"); }
+  prevBtn.addEventListener("click", () => showPhoto(catIdx - 1));
+  nextBtn.addEventListener("click", () => showPhoto(catIdx + 1));
+  function openCat() { preloadCat(); showPhoto(0); modal.classList.add("open"); }
   function closeCat() { modal.classList.remove("open"); }
   document.getElementById("catClose").addEventListener("click", closeCat);
   modal.addEventListener("click", e => { if (e.target === modal) closeCat(); });
   document.addEventListener("keydown", e => {
     if (!modal.classList.contains("open")) return;
     if (e.key === "Escape") closeCat();
-    if (e.key === "ArrowLeft" && catIdx > 0) showPhoto(--catIdx);
-    if (e.key === "ArrowRight" && catIdx < PUDDING_PHOTOS.length - 1) showPhoto(++catIdx);
+    if (e.key === "ArrowLeft") showPhoto(catIdx - 1);
+    if (e.key === "ArrowRight") showPhoto(catIdx + 1);
   });
 })();
 </script>
