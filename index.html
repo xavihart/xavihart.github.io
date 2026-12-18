@@ -4,463 +4,754 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Haotian Xue</title>
-<meta name="description" content="Haotian Xue — final-year ML PhD at Georgia Tech, on the job market for GenAI, Physical AI and Robotics. Diffusion models, post-training, world models, world action models." />
+<meta name="description" content="Haotian Xue — Ph.D. student in Machine Learning at Georgia Tech. Research in video diffusion, world models, Physical AI, robotics, and Safe AI." />
 <link rel="shortcut icon" href="static/image/logos/georgia-tech-yellow-jackets-ncaa-logo-sticker-5145-756891.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --text:   #1a1a1a;
-    --muted:  #5f6368;
-    --line:   #e3e3e3;
-    --link:   #1f4e8c;
-    --soft:   #f7f7f7;
+    --ink:    #1f2328;
+    --ink-2:  #4b5563;
+    --muted:  #767e8a;
+    --line:   #eaecef;
+    --link:   #1a5fb4;
+    --link-h: #0f3f7d;
+    --tint:   #f6f8fb;
+    --serif:  "Newsreader", Georgia, "Times New Roman", serif;
+    --sans:   "Source Sans 3", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; background: #fff; }
-  body {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 52px 28px 64px;
-    color: var(--text);
-    background: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
-  }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  strong { font-weight: 600; }
 
-  /* header */
-  .hero { display: flex; gap: 30px; align-items: flex-start; margin-bottom: 26px; }
-  .portrait-wrap { position: relative; width: 150px; height: 150px; flex-shrink: 0; border-radius: 6px; overflow: hidden; cursor: pointer; }
-  .portrait-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: #fff; -webkit-text-size-adjust: 100%; }
+  body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 28px 72px;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--link); text-decoration: none; }
+  a:hover { color: var(--link-h); text-decoration: underline; text-underline-offset: 2px; }
+  strong { font-weight: 600; color: var(--ink); }
+
+  /* Quiet minimal top bar */
+  .topnav {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav .site-name {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -.01em;
+  }
+  .topnav .site-name:hover { text-decoration: none; color: var(--link); }
+  .topnav .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: 14.5px;
+  }
+  .topnav .nav-links a { color: var(--ink-2); }
+  .topnav .nav-links a:hover { color: var(--link); }
+
+  /* Hero: editorial bio on left, portrait on right */
+  .hero {
+    display: flex;
+    gap: 42px;
+    align-items: flex-start;
+    margin-bottom: 34px;
+  }
+  .hero-text { flex: 1; min-width: 0; }
+  .hero-text h1 {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -.015em;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .hero-text .subtitle {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .hero-text p {
+    color: var(--ink-2);
+    margin-bottom: 12px;
+  }
+  .job-note {
+    background: var(--tint);
+    border-left: 2.5px solid var(--link);
+    padding: 9px 14px;
+    margin: 14px 0 16px;
+    font-size: 14.5px;
+    color: var(--ink-2);
+  }
+  .social-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .social-row .sep { color: #cbd2d9; user-select: none; }
+
+  .portrait-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .portrait-wrap {
+    position: relative;
+    width: 184px;
+    height: 184px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #f5f5f5;
+  }
+  .portrait-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .3s ease;
+  }
   .portrait-wrap .main { opacity: 1; }
   .portrait-wrap .cat  { opacity: 0; }
   .portrait-wrap.revealed .main { opacity: 0; }
   .portrait-wrap.revealed .cat  { opacity: 1; }
-  .portrait-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
-  .cat-hint { font-size: 11.5px; color: var(--muted); cursor: pointer; }
-  .cat-hint:hover { color: var(--text); }
-  .bio h1 { font-size: 28px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 2px; }
-  .bio .pron { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .bio .tagline { margin-bottom: 10px; }
-  .bio .tagline .muted { color: var(--muted); }
-  .links-row { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; margin-bottom: 8px; }
-  .email { font-size: 14px; color: var(--muted); }
+  .cat-hint { font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .cat-hint:hover { color: var(--ink); }
 
-  .note {
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--text);
-    background: var(--soft);
-    padding: 10px 16px;
-    margin-bottom: 30px;
-    font-size: 14.5px;
-  }
-
-  /* sections */
-  h2 {
-    font-size: 17px;
-    font-weight: 600;
-    margin: 34px 0 12px;
-    padding-bottom: 6px;
+  /* Sections */
+  section { margin-top: 40px; scroll-margin-top: 24px; }
+  .sec-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 7px;
+    margin-bottom: 16px;
     border-bottom: 1px solid var(--line);
   }
-  p { margin-bottom: 10px; }
-  .interests { list-style: none; }
-  .interests li { padding: 3px 0 3px 14px; position: relative; }
-  .interests li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
-  .interests .refs { color: var(--muted); font-size: 13.5px; }
-  .interests .refs a { margin-left: 6px; }
+  h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
 
-  .rows { list-style: none; }
-  .rows li { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 5px 0; }
-  .rows .date { color: var(--muted); font-size: 14px; white-space: nowrap; padding-top: 1px; }
-  .rows .detail { color: var(--muted); font-size: 14px; }
+  /* Quiet text filter tabs */
+  .filter-bar {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+  }
+  .filter-bar button {
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0 0 2px;
+    border-bottom: 1.5px solid transparent;
+    transition: color .14s, border-color .14s;
+  }
+  .filter-bar button:hover { color: var(--ink); }
+  .filter-bar button.on {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom-color: var(--ink);
+  }
 
-  /* news */
-  .news li { grid-template-columns: 70px 1fr; }
+  /* Selected Publications — open borderless two-column layout */
+  .pub-group { margin-bottom: 24px; }
+  .pub-group:last-of-type { margin-bottom: 8px; }
+  .group-title {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink-2);
+    margin: 18px 0 8px;
+  }
+  .pubs { list-style: none; }
+  .pubs li {
+    display: grid;
+    grid-template-columns: 196px 1fr;
+    gap: 22px;
+    align-items: start;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pubs li:last-child { border-bottom: none; }
+  .pubs .thumb {
+    width: 196px;
+    height: 116px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #eceff3;
+    border-radius: 4px;
+    padding: 3px;
+    display: block;
+    transition: transform .18s ease;
+  }
+  .pubs li:hover .thumb { transform: scale(1.015); }
+  .pubs .title {
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.38;
+    margin-bottom: 3px;
+  }
+  .pubs .title a { color: var(--ink); }
+  .pubs .title a:hover { color: var(--link); }
+  .pubs .authors {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.48;
+  }
+  .pubs .me {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pubs .venue {
+    font-size: 14.5px;
+    font-style: italic;
+    color: var(--muted);
+    margin: 3px 0 5px;
+  }
+  .pubs .venue strong {
+    font-style: italic;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pubs .links {
+    font-size: 14px;
+    color: #cbd2d9;
+  }
+  .pubs .links a { color: var(--link); }
+  .pubs .links .sep { margin: 0 6px; user-select: none; }
+  .scholar-note {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* News */
+  .news { list-style: none; }
+  .news li {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 14px;
+    padding: 5px 0;
+    font-size: 14.8px;
+    color: var(--ink-2);
+  }
+  .news .date {
+    color: var(--muted);
+    font-size: 13.8px;
+    font-variant-numeric: tabular-nums;
+    padding-top: 1px;
+  }
   .news .old { display: none; }
   .news.expanded .old { display: grid; }
-  .more { font-size: 13.5px; color: var(--muted); margin-top: 6px; cursor: pointer; background: none; border: none; font-family: inherit; padding: 0; }
-  .more:hover { color: var(--text); text-decoration: underline; }
+  .more-btn {
+    margin-top: 8px;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0;
+  }
+  .more-btn:hover { color: var(--link); text-decoration: underline; }
 
-  /* publications */
-  .pubs { list-style: none; }
-  .pubs li { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .pubs li:last-child { border-bottom: none; }
-  .pubs .thumb { width: 170px; height: 100px; object-fit: contain; padding: 3px; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
-  .pubs .title { font-weight: 600; line-height: 1.4; margin-bottom: 2px; }
-  .pubs .title a { color: var(--text); }
-  .pubs .authors { font-size: 14px; color: var(--muted); }
-  .pubs .me { color: var(--text); font-weight: 500; }
-  .pubs .venue { font-size: 14px; margin: 2px 0; }
-  .pubs .links { font-size: 13.5px; }
-  .pubs .links a { margin-right: 10px; }
-  .pubs .links a::before { content: "["; color: var(--muted); }
-  .pubs .links a::after  { content: "]"; color: var(--muted); }
-  .scholar-note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  /* Experience */
+  .exp { list-style: none; }
+  .exp li {
+    display: grid;
+    grid-template-columns: 138px 24px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 8px 0;
+    border-bottom: 1px solid #f2f4f7;
+  }
+  .exp li:last-child { border-bottom: none; }
+  .exp .date {
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+  .exp .logo {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    margin-top: 2px;
+    border-radius: 3px;
+  }
+  .exp .role { font-size: 15px; color: var(--ink); }
+  .exp .detail { font-size: 14px; color: var(--muted); }
 
-  .misc li { padding: 3px 0; list-style: none; }
+  /* Service & Misc */
+  .plain-p { color: var(--ink-2); margin-bottom: 8px; }
+  .misc { list-style: none; color: var(--ink-2); }
+  .misc li { padding: 2px 0; }
 
-  footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  footer {
+    margin-top: 56px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
 
-  /* cat lightbox (the one bit of fun we keep) */
+  /* Pudding cat lightbox */
   .cat-modal {
-    position: fixed; inset: 0; background: rgba(0,0,0,.55);
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 100;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 100;
   }
   .cat-modal.open { opacity: 1; pointer-events: all; }
-  .cat-window { background: #fff; border-radius: 8px; padding: 18px; max-width: 560px; width: calc(100% - 40px); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
-  .cat-window img { width: 100%; max-height: 440px; object-fit: contain; border-radius: 4px; transition: opacity .2s; }
+  .cat-window {
+    background: #fff;
+    border-radius: 8px;
+    padding: 18px;
+    max-width: 560px;
+    width: calc(100% - 40px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+  }
+  .cat-window img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    border-radius: 4px;
+    transition: opacity .2s;
+  }
   .cat-window img.fade { opacity: 0; }
-  .cat-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 14px; }
+  .cat-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 14px;
+  }
   .cat-nav { display: flex; align-items: center; gap: 8px; }
-  .cat-nav button, .cat-close { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: #fff; border-radius: 4px; cursor: pointer; color: var(--text); }
-  .cat-nav button:hover, .cat-close:hover { border-color: var(--text); }
+  .cat-nav button, .cat-close {
+    font: inherit;
+    font-size: 13px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .cat-nav button:hover, .cat-close:hover { border-color: var(--ink); }
   .cat-nav button:disabled { opacity: .35; cursor: default; }
-  .cat-counter { color: var(--muted); font-size: 13px; min-width: 36px; text-align: center; }
+  .cat-counter { color: var(--muted); font-size: 13px; min-width: 38px; text-align: center; }
 
-  @media (max-width: 640px) {
-    body { padding: 32px 18px 48px; }
-    .hero { flex-direction: column; gap: 16px; }
-    .rows li { grid-template-columns: 1fr; gap: 2px; }
-    .news li { grid-template-columns: 1fr; }
+  @media (max-width: 680px) {
+    body { padding: 20px 18px 52px; }
+    .hero { flex-direction: column-reverse; gap: 20px; }
+    .portrait-wrap { width: 148px; height: 148px; }
     .pubs li { grid-template-columns: 1fr; gap: 10px; }
-    .pubs .thumb { width: 100%; height: auto; max-height: 180px; }
+    .pubs .thumb { width: 100%; height: auto; max-height: 185px; }
+    .exp li { grid-template-columns: 24px 1fr; }
+    .exp .date { grid-column: 1 / -1; }
+    .news li { grid-template-columns: 1fr; gap: 1px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Header -->
-<div class="hero">
+<nav class="topnav">
+  <a class="site-name" href="#">Haotian Xue</a>
+  <div class="nav-links">
+    <a href="#news-sec">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#service">Service</a>
+    <a href="static/docs/cv.pdf">CV</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-text">
+    <h1>Haotian Xue</h1>
+    <div class="subtitle">薛昊天 &nbsp;·&nbsp; /haʊtiˈæn ʃweɪ/ &nbsp;·&nbsp; Ph.D. Student in Machine Learning, <a href="https://ml.gatech.edu/">Georgia Tech</a></div>
+    <p>
+      I am a final-year Ph.D. student in Machine Learning at Georgia Institute of Technology, advised by <a href="https://yongxin.ae.gatech.edu/">Yongxin Chen</a>. My research focuses on <strong>Generative AI</strong> and <strong>Physical AI</strong>, spanning video diffusion and post-training, dynamics-aware video world models, world action models and robot policy improvement, multimodal LLMs, and AI safety. Previously, I received my B.E. in Computer Science (Zhiyuan Honors Program) from Shanghai Jiao Tong University in 2022.
+    </p>
+    <div class="job-note">
+      I am graduating in <strong>2027</strong> and actively seeking full-time <strong>Research Scientist / Research Engineer / MTS</strong> roles in Generative AI, Physical AI, and Robotics. Feel free to reach out at <a href="mailto:htxue.ai@gatech.edu">htxue.ai@gatech.edu</a>.
+    </div>
+    <div class="social-row">
+      <a href="mailto:htxue.ai@gatech.edu">Email</a><span class="sep">/</span>
+      <a href="static/docs/cv.pdf">CV</a><span class="sep">/</span>
+      <a href="https://scholar.google.com/citations?hl=en&user=wnweG9UAAAAJ">Google Scholar</a><span class="sep">/</span>
+      <a href="https://github.com/xavihart">GitHub</a><span class="sep">/</span>
+      <a href="https://twitter.com/Haotianxue_GT">X (Twitter)</a>
+    </div>
+  </div>
+
   <div class="portrait-col">
-    <div class="portrait-wrap" id="portrait" title="click to meet my cat">
+    <div class="portrait-wrap" id="portrait" title="Click to meet my cat Pudding">
       <img class="main" src="static/image/photos/haotian_2026.png" alt="Haotian Xue" />
       <img class="cat"  src="static/image/photos/pudding/pudding1.png" alt="Pudding the cat" />
     </div>
     <div class="cat-hint" id="catHint">meet my cat 🐱</div>
   </div>
-  <div class="bio">
-    <h1>Haotian Xue</h1>
-    <div class="pron">薛昊天 &nbsp;·&nbsp; /haʊtiˈæn ʃweɪ/</div>
-    <p class="tagline">
-      Final-year Ph.D. student in Machine Learning, <a href="https://ml.gatech.edu/">Georgia Institute of Technology</a><br>
-      <span class="muted">Advisor: <a href="https://yongxin.ae.gatech.edu/">Yongxin Chen</a></span>
-    </p>
-    <div class="links-row">
-      <a href="https://scholar.google.com/citations?hl=en&user=wnweG9UAAAAJ">Google Scholar</a>
-      <a href="https://github.com/xavihart">GitHub</a>
-      <a href="https://twitter.com/Haotianxue_GT">X (Twitter)</a>
-      <a href="static/docs/cv.pdf">CV (PDF)</a>
-    </div>
-    <div class="email">htxue.ai [at] gatech [dot] edu</div>
-  </div>
-</div>
-
-<div class="note">
-  I am a <strong>final-year Ph.D. student (graduating 2027)</strong> and am <strong>actively seeking full-time
-  Research Scientist / Research Engineer / MTS positions</strong> in <strong>Generative AI</strong>,
-  <strong>Physical AI</strong>, and <strong>Robotics</strong>. Please feel free to reach out at
-  <a href="mailto:htxue.ai@gatech.edu">htxue.ai@gatech.edu</a>.
-</div>
-
-<!-- About -->
-<h2>About</h2>
-<p>
-  I work on generative AI and Physical AI. My research spans video diffusion models and their post-training,
-  world models and world action models for robotics, multimodal large language models, and the safety of
-  generative models. I received my B.E. in Computer Science (Zhiyuan Honors Program) from Shanghai Jiao Tong
-  University in 2022.
-</p>
-<p><strong>Skills:</strong> diffusion models; post-training of diffusion models; world models; world action models; multimodal LLMs.</p>
-<p><strong>Research interests</strong></p>
-<ul class="interests">
-  <li>Video diffusion and world models
-    <span class="refs"><a href="https://xavihart.github.io/mogan/">MoGAN (ECCV 2026)</a><a href="https://xavihart.github.io/ACWM-Phys">ACWM-Phys</a><a href="https://arxiv.org/abs/2610.04988">How Long, Not How Close</a></span></li>
-  <li>Embodied AI and world action models
-    <span class="refs"><a href="https://arxiv.org/abs/2607.03461">WorldBagel</a><a href="https://quest-model.github.io/">QueST (NeurIPS 2024)</a></span></li>
-  <li>Multimodal large language models
-    <span class="refs"><a href="https://github.com/xavihart/PIO">PIO-Bench (TMLR 2026)</a><a href="https://lamawmouk.github.io/SGMRI-VQA">SGMRI-VQA</a></span></li>
-  <li>Safe generative AI
-    <span class="refs"><a href="https://github.com/xavihart/Diff-PGD">Diff-PGD (NeurIPS 2023)</a><a href="https://github.com/xavihart/Diff-Protect">SDS-Attack (ICLR 2024)</a><a href="https://sites.google.com/view/diffusion-policy-attacker">DP-Attacker (NeurIPS 2024)</a><a href="https://immune2v.github.io/">Immune2V</a></span></li>
-</ul>
-
-<!-- Experience -->
-<h2>Experience</h2>
-<ul class="rows">
-  <li><span class="date">2026.5 – present</span><span><strong>Research Intern</strong>, Meta Superintelligence Labs / Reality Labs<div class="detail">World models and VLM data pipelines</div></span></li>
-  <li><span class="date">2025.5 – 2025.11</span><span><strong>Machine Learning Researcher</strong>, Adobe Firefly<div class="detail">Distillation and motion post-training for video diffusion models (MoGAN)</div></span></li>
-  <li><span class="date">2024.5 – 2024.8</span><span><strong>Research Intern</strong>, <a href="https://research.nvidia.com/labs/dir/">NVIDIA Research (Deep Imagination Research)</a><div class="detail">Visual grounding and embodied reasoning for vision-language models (Point-It-Out)</div></span></li>
-  <li><span class="date">2021.9 – 2022.12</span><span><strong>Visiting Research Intern</strong>, MIT CSAIL<div class="detail">Learning 3D intuitive physics from video (3D-IntPhys)</div></span></li>
-  <li><span class="date">2021.9 – 2021.12</span><span><strong>Research Intern</strong>, Microsoft Research Asia<div class="detail">Large-scale pre-training for document AI</div></span></li>
-</ul>
+</header>
 
 <!-- News -->
-<h2>News</h2>
-<ul class="rows news" id="news">
-  <li><span class="date">2026-10</span><span>Final-year Ph.D. now and on the job market for GenAI / Physical AI / Robotics roles. New preprint <a href="https://arxiv.org/abs/2610.04988">How Long, Not How Close</a>: a learned temporal metric for planning in latent world models.</span></li>
-  <li><span class="date">2026-09</span><span>Our <a href="https://arxiv.org/abs/2609.05503">survey on adversarial attacks and defenses for diffusion models</a> was accepted to an ECCV 2026 workshop.</span></li>
-  <li><span class="date">2026-07</span><span>We propose <a href="https://arxiv.org/abs/2607.03461">WorldBagel</a>, unified multimodal models for vision-language-action-world modeling.</span></li>
-  <li><span class="date">2026-06</span><span><a href="https://xavihart.github.io/mogan/">MoGAN</a> accepted to ECCV 2026.</span></li>
-  <li><span class="date">2026-05</span><span>We propose <a href="https://xavihart.github.io/ACWM-Phys">ACWM-Phys</a>, a physics-rich benchmark for action-conditioned video world models.</span></li>
-  <li><span class="date">2026-04</span><span><a href="https://github.com/xavihart/PIO">PIO-Bench</a> accepted to TMLR 2026.</span></li>
-  <li><span class="date">2026-04</span><span>We propose <a href="https://immune2v.github.io/">Immune2V</a>, a protective watermark for image-to-video generation.</span></li>
-  <li><span class="date">2026-04</span><span>Joining Meta Superintelligence Labs to work on world models.</span></li>
-  <li class="old"><span class="date">2026-01</span><span>LapFlow accepted to ICLR 2026.</span></li>
-  <li class="old"><span class="date">2025-10</span><span>We propose <a href="https://xavihart.github.io/mogan/">MoGAN</a>, post-training for motion quality in few-step video diffusion.</span></li>
-  <li class="old"><span class="date">2025-09</span><span>We propose <a href="https://github.com/xavihart/PIO">PIO-Bench</a>, a visual-grounding-centric benchmark for embodied VLM reasoning.</span></li>
-  <li class="old"><span class="date">2025-04</span><span>Joining Adobe Firefly (summer and fall) for post-training of video diffusion models.</span></li>
-  <li class="old"><span class="date">2024-10</span><span>NeurIPS 2024 Scholar Award.</span></li>
-  <li class="old"><span class="date">2024-09</span><span>Three papers accepted to NeurIPS 2024: <a href="https://sites.google.com/view/diffusion-policy-attacker">DP-Attacker</a>, <a href="https://sbyebss.github.io/refdrop/">RefDrop</a>, <a href="https://quest-model.github.io/">QueST</a>.</span></li>
-  <li class="old"><span class="date">2024-05</span><span>Summer intern at <a href="https://research.nvidia.com/labs/dir/">NVIDIA Deep Imagination Research</a>.</span></li>
-  <li class="old"><span class="date">2024-03</span><span>ICLR 2024 Travel Award.</span></li>
-  <li class="old"><span class="date">2024-01</span><span><a href="https://github.com/xavihart/Diff-Protect">SDS-Attack</a> accepted to ICLR 2024.</span></li>
-  <li class="old"><span class="date">2023-10</span><span>NeurIPS 2023 Scholar Award; invited reviewer for TPAMI.</span></li>
-  <li class="old"><span class="date">2023-09</span><span><a href="https://github.com/xavihart/Diff-PGD">Diff-PGD</a> and <a href="https://github.com/xavihart/3D-IntPhys">3D-IntPhys</a> accepted to NeurIPS 2023.</span></li>
-  <li class="old"><span class="date">2022-12</span><span>Top Reviewer, NeurIPS 2022.</span></li>
-  <li class="old"><span class="date">2022-10</span><span><a href="https://aclanthology.org/2022.findings-emnlp.173/">Distance-Transformer</a> accepted to EMNLP 2022 Findings.</span></li>
-  <li class="old"><span class="date">2022-08</span><span>Started Ph.D. at Georgia Tech (Machine Learning).</span></li>
-</ul>
-<button class="more" id="newsMore">Show older news</button>
+<section id="news-sec">
+  <div class="sec-bar">
+    <h2>News</h2>
+  </div>
+  <ul class="news" id="news">
+    <li><span class="date">2026-12</span><span>New preprints: <a href="https://arxiv.org/abs/2612.28335">CAT</a> (<a href="https://xavihart.github.io/CAT/">project page</a>) on dynamics-aware tokenization for video world models, and <a href="https://xavihart.github.io/patch_your_policy/">Patch Your Policy</a> on robot policy improvement with coding agents.</span></li>
+    <li><span class="date">2026-10</span><span>Final-year Ph.D. student on the job market for GenAI, Physical AI, and Robotics roles. New preprint <a href="https://arxiv.org/abs/2610.04988">How Long, Not How Close</a>.</span></li>
+    <li><span class="date">2026-09</span><span>Our <a href="https://arxiv.org/abs/2609.05503">survey on adversarial attacks and defenses for diffusion models</a> was accepted to an ECCV 2026 workshop.</span></li>
+    <li><span class="date">2026-07</span><span>Released <a href="https://arxiv.org/abs/2607.03461">WorldBagel</a>, unified multimodal models for vision-language-action-world modeling.</span></li>
+    <li><span class="date">2026-06</span><span><a href="https://xavihart.github.io/mogan/">MoGAN</a> accepted to <strong>ECCV 2026</strong>.</span></li>
+    <li><span class="date">2026-05</span><span>Released <a href="https://xavihart.github.io/ACWM-Phys">ACWM-Phys</a>, a physics-rich benchmark for action-conditioned video world models.</span></li>
+    <li><span class="date">2026-04</span><span><a href="https://github.com/xavihart/PIO">PIO-Bench</a> accepted to <strong>TMLR 2026</strong>; released <a href="https://immune2v.github.io/">Immune2V</a>; joined Meta Superintelligence Labs.</span></li>
+    <li class="old"><span class="date">2026-01</span><span>LapFlow accepted to ICLR 2026.</span></li>
+    <li class="old"><span class="date">2025-10</span><span>Released <a href="https://xavihart.github.io/mogan/">MoGAN</a>, post-training for motion quality in few-step video diffusion.</span></li>
+    <li class="old"><span class="date">2025-09</span><span>Released <a href="https://github.com/xavihart/PIO">PIO-Bench</a>, a visual-grounding-centric benchmark for embodied VLM reasoning.</span></li>
+    <li class="old"><span class="date">2025-04</span><span>Joined Adobe Firefly for post-training of video diffusion models.</span></li>
+    <li class="old"><span class="date">2024-10</span><span>NeurIPS 2024 Scholar Award.</span></li>
+    <li class="old"><span class="date">2024-09</span><span>Three papers accepted to NeurIPS 2024: <a href="https://sites.google.com/view/diffusion-policy-attacker">DP-Attacker</a>, <a href="https://sbyebss.github.io/refdrop/">RefDrop</a>, <a href="https://quest-model.github.io/">QueST</a>.</span></li>
+    <li class="old"><span class="date">2024-05</span><span>Summer intern at <a href="https://research.nvidia.com/labs/dir/">NVIDIA Deep Imagination Research</a>.</span></li>
+    <li class="old"><span class="date">2024-03</span><span>ICLR 2024 Travel Award.</span></li>
+    <li class="old"><span class="date">2024-01</span><span><a href="https://github.com/xavihart/Diff-Protect">SDS-Attack</a> accepted to ICLR 2024.</span></li>
+    <li class="old"><span class="date">2023-10</span><span>NeurIPS 2023 Scholar Award; invited reviewer for TPAMI.</span></li>
+    <li class="old"><span class="date">2023-09</span><span><a href="https://github.com/xavihart/Diff-PGD">Diff-PGD</a> and <a href="https://github.com/xavihart/3D-IntPhys">3D-IntPhys</a> accepted to NeurIPS 2023.</span></li>
+    <li class="old"><span class="date">2022-12</span><span>Top Reviewer, NeurIPS 2022.</span></li>
+    <li class="old"><span class="date">2022-10</span><span><a href="https://aclanthology.org/2022.findings-emnlp.173/">Distance-Transformer</a> accepted to EMNLP 2022 Findings.</span></li>
+    <li class="old"><span class="date">2022-08</span><span>Started Ph.D. at Georgia Tech (Machine Learning).</span></li>
+  </ul>
+  <button class="more-btn" id="newsMore" type="button">Show older news</button>
+</section>
 
-<!-- Publications -->
-<!-- Preprints -->
-<h2>Preprints</h2>
-<ul class="pubs">
-
-  <li>
-    <img class="thumb" src="static/image/thumbs/how-long.png" alt="" />
-    <div>
-      <div class="title"><a href="https://arxiv.org/abs/2610.04988">How Long, Not How Close: A Learned Temporal Metric for Planning in Latent World Models</a></div>
-      <div class="authors">Lama Moukheiber, <span class="me">Haotian Xue</span>, Yongxin Chen</div>
-      <div class="venue">arXiv 2026</div>
-      <div class="links"><a href="https://arxiv.org/abs/2610.04988">arXiv</a></div>
+<!-- Selected Publications -->
+<section id="publications">
+  <div class="sec-bar">
+    <h2>Selected Publications</h2>
+    <div class="filter-bar" id="pubTabs">
+      <button data-f="all" class="on">All</button>
+      <button data-f="world">World Models &amp; Embodied AI</button>
+      <button data-f="safety">Safe AI</button>
     </div>
-  </li>
+  </div>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/worldbagel.png" alt="" />
-    <div>
-      <div class="title"><a href="https://arxiv.org/abs/2607.03461">WorldBagel: Uncovering the Power of Unified Multimodal Models for Vision-Language-Action-World Modeling</a></div>
-      <div class="authors">Zelin Zhao, Min Shi, Bo Yuan, <span class="me">Haotian Xue</span>, Jialuo Li, Lama Moukheiber, Humphrey Shi, Yongxin Chen</div>
-      <div class="venue">arXiv 2026</div>
-      <div class="links"><a href="https://arxiv.org/abs/2607.03461">arXiv</a></div>
-    </div>
-  </li>
+  <!-- Track 1 -->
+  <div class="pub-group" data-group="world">
+    <div class="group-title">World Models, Video Generation &amp; Embodied AI</div>
+    <ul class="pubs">
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/acwm-phys.png" alt="" />
-    <div>
-      <div class="title"><a href="https://xavihart.github.io/ACWM-Phys">ACWM-Phys: Investigating Generalized Physical Interaction in Action-Conditioned Video World Models</a></div>
-      <div class="authors"><span class="me">Haotian Xue</span>, Yipu Chen*, Liqian Ma*, Zelin Zhao, Lama Moukheiber, Yuchen Zhu, Yongxin Chen</div>
-      <div class="venue">arXiv 2026</div>
-      <div class="links"><a href="https://arxiv.org/abs/2605.08567">arXiv</a><a href="https://xavihart.github.io/ACWM-Phys">project</a><a href="https://github.com/xavihart/ACWM-Phys-dev">code</a></div>
-    </div>
-  </li>
+      <li>
+        <img class="thumb" src="static/image/thumbs/cat.png" alt="CAT" />
+        <div>
+          <div class="title"><a href="https://xavihart.github.io/CAT/">Control-Aware Tokenization for Video World Models of Physical Interaction</a></div>
+          <div class="authors"><span class="me">Haotian Xue</span>, Lama Moukheiber, Yongxin Chen</div>
+          <div class="venue">arXiv preprint arXiv:2612.28335, 2026</div>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.28335">arXiv</a><span class="sep">/</span>
+            <a href="https://xavihart.github.io/CAT/">project</a><span class="sep">/</span>
+            <a href="https://github.com/xavihart/CAT">code</a>
+          </div>
+        </div>
+      </li>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/immune2v.jpg" alt="" />
-    <div>
-      <div class="title"><a href="https://immune2v.github.io/">Immune2V: Image Immunization Against Dual-Stream Image-to-Video Generation</a></div>
-      <div class="authors">Zeqian Long*, Ozgur Kara*, <span class="me">Haotian Xue*</span>, Yongxin Chen, James M. Rehg</div>
-      <div class="venue">arXiv 2026</div>
-      <div class="links"><a href="https://arxiv.org/abs/2604.10837">arXiv</a><a href="https://immune2v.github.io/">project</a><a href="https://github.com/Zeqian-Long/Immune2V">code</a></div>
-    </div>
-  </li>
+      <li>
+        <img class="thumb" src="static/image/thumbs/patch-your-policy.svg" alt="Patch Your Policy" />
+        <div>
+          <div class="title"><a href="https://xavihart.github.io/patch_your_policy/">Patch Your Policy: From Failure Diagnosis to Robot Policy Improvement with Coding Agents</a></div>
+          <div class="authors"><span class="me">Haotian Xue</span>, Zeqi Gu, Xiaodong Wang, Jia-Wei Liu</div>
+          <div class="venue">arXiv 2026</div>
+          <div class="links">
+            <a href="https://xavihart.github.io/patch_your_policy/">project</a><span class="sep">/</span>
+            <a href="https://github.com/xavihart/patch_your_policy">code</a>
+          </div>
+        </div>
+      </li>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/sgmri-vqa.png" alt="" />
-    <div>
-      <div class="title"><a href="https://lamawmouk.github.io/SGMRI-VQA">Beyond a Single Frame: Multi-Frame Spatially Grounded Reasoning Across Volumetric MRI</a></div>
-      <div class="authors">Lama Moukheiber, Caleb M. Yeung, <span class="me">Haotian Xue</span>, Alec Helbling, Zelin Zhao, Yongxin Chen</div>
-      <div class="venue">arXiv 2026</div>
-      <div class="links"><a href="https://arxiv.org/abs/2604.15808">arXiv</a><a href="https://lamawmouk.github.io/SGMRI-VQA">project</a><a href="https://github.com/lamawmouk/SGMRI-VQA">code</a></div>
-    </div>
-  </li>
+      <li>
+        <img class="thumb" src="static/image/thumbs/acwm-phys.png" alt="ACWM-Phys" />
+        <div>
+          <div class="title"><a href="https://xavihart.github.io/ACWM-Phys">ACWM-Phys: Investigating Generalized Physical Interaction in Action-Conditioned Video World Models</a></div>
+          <div class="authors"><span class="me">Haotian Xue</span>, Yipu Chen*, Liqian Ma*, Zelin Zhao, Lama Moukheiber, Yuchen Zhu, Yongxin Chen</div>
+          <div class="venue">arXiv 2026</div>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2605.08567">arXiv</a><span class="sep">/</span>
+            <a href="https://xavihart.github.io/ACWM-Phys">project</a><span class="sep">/</span>
+            <a href="https://github.com/xavihart/ACWM-Phys-dev">code</a>
+          </div>
+        </div>
+      </li>
 
-</ul>
+      <li>
+        <img class="thumb" src="static/image/thumbs/mogan.jpg" alt="MoGAN" />
+        <div>
+          <div class="title"><a href="https://xavihart.github.io/mogan/">MoGAN: Improving Motion Quality in Video Diffusion via Few-Step Motion Adversarial Post-Training</a></div>
+          <div class="authors"><span class="me">Haotian Xue</span>, Qi Chen, Zhonghao Wang, Xun Huang, Eli Shechtman, Jinrong Xie, Yongxin Chen</div>
+          <div class="venue"><strong>ECCV 2026</strong></div>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2511.21592">arXiv</a><span class="sep">/</span>
+            <a href="https://xavihart.github.io/mogan/">project</a>
+          </div>
+        </div>
+      </li>
 
-<!-- Publications -->
-<h2>Publications</h2>
-<ul class="pubs">
+      <li>
+        <img class="thumb" src="static/image/thumbs/pio.jpg" alt="Point-It-Out" />
+        <div>
+          <div class="title"><a href="https://github.com/xavihart/PIO/">Point-It-Out: Benchmarking Embodied Reasoning for VLMs in Multi-Stage Visual Grounding</a></div>
+          <div class="authors"><span class="me">Haotian Xue</span>, Yunhao Ge, Yu Zeng, Zhaoshuo Li, Ming-Yu Liu, Yongxin Chen, Jiaojiao Fan</div>
+          <div class="venue"><strong>TMLR 2026</strong></div>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2509.25794">arXiv</a><span class="sep">/</span>
+            <a href="https://xavihart.github.io/pio/">project</a><span class="sep">/</span>
+            <a href="https://github.com/xavihart/PIO/">code</a>
+          </div>
+        </div>
+      </li>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/survey-adv-diffusion.png" alt="" />
-    <div>
-      <div class="title"><a href="https://arxiv.org/abs/2609.05503">A Survey on Adversarial Attacks and Defenses for Diffusion Models Across Multiple Modalities</a></div>
-      <div class="authors">Ozgur Kara, Tunahan C. Ozden, Fatih Horoz, Zeqian Long, <span class="me">Haotian Xue</span>, Yongxin Chen, Oguzhan Akcin, Yiting Chen, et al.</div>
-      <div class="venue">ECCV 2026 Workshop</div>
-      <div class="links"><a href="https://arxiv.org/abs/2609.05503">arXiv</a></div>
-    </div>
-  </li>
+    </ul>
+  </div>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/mogan.jpg" alt="" />
-    <div>
-      <div class="title"><a href="https://xavihart.github.io/mogan/">MoGAN: Improving Motion Quality in Video Diffusion via Few-Step Motion Adversarial Post-Training</a></div>
-      <div class="authors"><span class="me">Haotian Xue</span>, Qi Chen, Zhonghao Wang, Xun Huang, Eli Shechtman, Jinrong Xie, Yongxin Chen</div>
-      <div class="venue"><strong>ECCV 2026</strong></div>
-      <div class="links"><a href="https://arxiv.org/abs/2511.21592">arXiv</a><a href="https://xavihart.github.io/mogan/">project</a></div>
-    </div>
-  </li>
+  <!-- Track 2 -->
+  <div class="pub-group" data-group="safety">
+    <div class="group-title">Research on Safe Generative &amp; Embodied AI</div>
+    <ul class="pubs">
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/lapflow.png" alt="" />
-    <div>
-      <div class="title"><a href="https://arxiv.org/abs/2602.19461">Laplacian Multi-scale Flow Matching for Generative Modeling</a></div>
-      <div class="authors">Zelin Zhao, Petr Molodyk, <span class="me">Haotian Xue</span>, Yongxin Chen</div>
-      <div class="venue"><strong>ICLR 2026</strong></div>
-      <div class="links"><a href="https://arxiv.org/abs/2602.19461">arXiv</a></div>
-    </div>
-  </li>
+      <li>
+        <img class="thumb" src="static/image/thumbs/immune2v.jpg" alt="Immune2V" />
+        <div>
+          <div class="title"><a href="https://immune2v.github.io/">Immune2V: Image Immunization Against Dual-Stream Image-to-Video Generation</a></div>
+          <div class="authors">Zeqian Long*, Ozgur Kara*, <span class="me">Haotian Xue*</span>, Yongxin Chen, James M. Rehg</div>
+          <div class="venue">arXiv 2026</div>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2604.10837">arXiv</a><span class="sep">/</span>
+            <a href="https://immune2v.github.io/">project</a><span class="sep">/</span>
+            <a href="https://github.com/Zeqian-Long/Immune2V">code</a>
+          </div>
+        </div>
+      </li>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/pio.jpg" alt="" />
-    <div>
-      <div class="title"><a href="https://github.com/xavihart/PIO">Point-It-Out: Benchmarking Embodied Reasoning for VLMs in Multi-Stage Visual Grounding</a></div>
-      <div class="authors"><span class="me">Haotian Xue</span>, Yunhao Ge, Yu Zeng, Zhaoshuo Li, Ming-Yu Liu, Yongxin Chen, Jiaojiao Fan</div>
-      <div class="venue"><strong>TMLR 2026</strong></div>
-      <div class="links"><a href="https://arxiv.org/abs/2509.25794">arXiv</a><a href="https://github.com/xavihart/PIO/">code</a></div>
-    </div>
-  </li>
+      <li>
+        <img class="thumb" src="static/image/thumbs/dp-attacker.jpg" alt="DP-Attacker" />
+        <div>
+          <div class="title"><a href="https://sites.google.com/view/diffusion-policy-attacker/">Diffusion Policy Attacker: Crafting Adversarial Attacks for Diffusion-based Policies</a></div>
+          <div class="authors">Yipu Chen*, <span class="me">Haotian Xue*</span>, Yongxin Chen</div>
+          <div class="venue"><strong>NeurIPS 2024</strong></div>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2405.19424">arXiv</a><span class="sep">/</span>
+            <a href="https://sites.google.com/view/diffusion-policy-attacker/">project</a>
+          </div>
+        </div>
+      </li>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/refdrop.jpg" alt="" />
-    <div>
-      <div class="title"><a href="https://sbyebss.github.io/refdrop/">RefDrop: Controllable Consistency in Image or Video Generation via Reference Feature Guidance</a></div>
-      <div class="authors">Jiaojiao Fan, <span class="me">Haotian Xue</span>, Qinsheng Zhang, Yongxin Chen</div>
-      <div class="venue"><strong>NeurIPS 2024</strong></div>
-      <div class="links"><a href="https://arxiv.org/abs/2405.17661">arXiv</a><a href="https://sbyebss.github.io/refdrop/">project</a></div>
-    </div>
-  </li>
+      <li>
+        <img class="thumb" src="static/image/thumbs/diff-protect.jpg" alt="SDS-Attack" />
+        <div>
+          <div class="title"><a href="https://github.com/xavihart/Diff-Protect">Towards More Effective Protection Against Diffusion-Based Mimicry with Score Distillation (SDS-Attack)</a></div>
+          <div class="authors"><span class="me">Haotian Xue</span>, Chumeng Liang*, Xiaoyu Wu*, Yongxin Chen</div>
+          <div class="venue"><strong>ICLR 2024</strong></div>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2311.12832">arXiv</a><span class="sep">/</span>
+            <a href="https://github.com/xavihart/Diff-Protect">code</a><span class="sep">/</span>
+            <a href="https://iclr.cc/media/iclr-2024/Slides/18759.pdf">poster</a>
+          </div>
+        </div>
+      </li>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/quest.png" alt="" />
-    <div>
-      <div class="title"><a href="https://quest-model.github.io/">QueST: Self-Supervised Skill Abstractions for Learning Continuous Control</a></div>
-      <div class="authors">Atharva Mete, <span class="me">Haotian Xue</span>, Albert Wilcox, Yongxin Chen, Animesh Garg</div>
-      <div class="venue"><strong>NeurIPS 2024</strong></div>
-      <div class="links"><a href="https://arxiv.org/abs/2407.15840">arXiv</a><a href="https://quest-model.github.io/">project</a><a href="https://github.com/pairlab/QueST">code</a></div>
-    </div>
-  </li>
+      <li>
+        <img class="thumb" src="static/image/thumbs/diff-pgd.png" alt="Diff-PGD" />
+        <div>
+          <div class="title"><a href="https://github.com/xavihart/Diff-PGD">Diffusion-Based Adversarial Sample Generation for Improved Stealthiness and Controllability (Diff-PGD)</a></div>
+          <div class="authors"><span class="me">Haotian Xue</span>, Alexandre Araujo, Bin Hu, Yongxin Chen</div>
+          <div class="venue"><strong>NeurIPS 2023</strong></div>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2305.16494">arXiv</a><span class="sep">/</span>
+            <a href="https://github.com/xavihart/Diff-PGD">code</a><span class="sep">/</span>
+            <a href="static/docs/poster_diffpgd.pdf">poster</a>
+          </div>
+        </div>
+      </li>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/dp-attacker.jpg" alt="" />
-    <div>
-      <div class="title"><a href="https://sites.google.com/view/diffusion-policy-attacker">Diffusion Policy Attacker: Crafting Adversarial Attacks for Diffusion-based Policies</a></div>
-      <div class="authors">Yipu Chen*, <span class="me">Haotian Xue*</span>, Yongxin Chen</div>
-      <div class="venue"><strong>NeurIPS 2024</strong></div>
-      <div class="links"><a href="https://arxiv.org/abs/2405.19424">arXiv</a><a href="https://sites.google.com/view/diffusion-policy-attacker/">project</a></div>
-    </div>
-  </li>
+    </ul>
+  </div>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/diff-protect.jpg" alt="" />
-    <div>
-      <div class="title"><a href="https://github.com/xavihart/Diff-Protect">Towards More Effective Protection Against Diffusion-Based Mimicry with Score Distillation</a></div>
-      <div class="authors"><span class="me">Haotian Xue</span>, Chumeng Liang*, Xiaoyu Wu*, Yongxin Chen</div>
-      <div class="venue"><strong>ICLR 2024</strong></div>
-      <div class="links"><a href="https://arxiv.org/abs/2311.12832">arXiv</a><a href="https://github.com/xavihart/Diff-Protect">code</a><a href="https://iclr.cc/media/iclr-2024/Slides/18759.pdf">poster</a></div>
-    </div>
-  </li>
+  <p class="scholar-note">* equal contribution. Full publication list on <a href="https://scholar.google.com/citations?hl=en&user=wnweG9UAAAAJ">Google Scholar</a>.</p>
+</section>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/pdm-pure.pic.jpg" alt="" />
-    <div>
-      <div class="title"><a href="https://github.com/xavihart/PDM-Pure">Pixel is a Barrier: Diffusion Models Are More Adversarially Robust Than We Think</a></div>
-      <div class="authors"><span class="me">Haotian Xue</span>, Yongxin Chen</div>
-      <div class="venue">NeurIPS 2024 Workshop on Safe Generative AI</div>
-      <div class="links"><a href="https://arxiv.org/abs/2404.13320">arXiv</a><a href="https://github.com/xavihart/PDM-Pure">code</a></div>
-    </div>
-  </li>
+<!-- Experience -->
+<section id="experience">
+  <div class="sec-bar">
+    <h2>Experience</h2>
+  </div>
+  <ul class="exp">
+    <li>
+      <span class="date">2026.5 – present</span>
+      <img class="logo" src="static/image/logos/meta.jpg" alt="Meta" />
+      <div>
+        <div class="role"><strong>Research Intern</strong>, Meta Superintelligence Labs / Reality Labs</div>
+        <div class="detail">World models, robot policy improvement with coding agents (Patch Your Policy), and VLM data pipelines</div>
+      </div>
+    </li>
+    <li>
+      <span class="date">2025.5 – 2025.11</span>
+      <img class="logo" src="static/image/logos/Adobe_Firefly_Logo.svg.png" alt="Adobe Firefly" />
+      <div>
+        <div class="role"><strong>Machine Learning Researcher</strong>, Adobe Firefly</div>
+        <div class="detail">Distillation and motion post-training for video diffusion models (MoGAN)</div>
+      </div>
+    </li>
+    <li>
+      <span class="date">2024.5 – 2024.8</span>
+      <img class="logo" src="static/image/logos/235_Nvidia_logo-512.webp" alt="NVIDIA" />
+      <div>
+        <div class="role"><strong>Research Intern</strong>, <a href="https://research.nvidia.com/labs/dir/">NVIDIA Research (Deep Imagination Research)</a></div>
+        <div class="detail">Visual grounding and embodied reasoning for vision-language models (Point-It-Out)</div>
+      </div>
+    </li>
+    <li>
+      <span class="date">2021.9 – 2022.12</span>
+      <img class="logo" src="static/image/logos/mit.png" alt="MIT CSAIL" />
+      <div>
+        <div class="role"><strong>Visiting Research Intern</strong>, MIT CSAIL</div>
+        <div class="detail">Learning 3D intuitive physics from video (3D-IntPhys)</div>
+      </div>
+    </li>
+    <li>
+      <span class="date">2021.9 – 2021.12</span>
+      <img class="logo" src="static/image/logos/microsoft.png" alt="Microsoft Research Asia" />
+      <div>
+        <div class="role"><strong>Research Intern</strong>, Microsoft Research Asia</div>
+        <div class="detail">Large-scale pre-training for document AI</div>
+      </div>
+    </li>
+  </ul>
+</section>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/diff-pgd.png" alt="" />
-    <div>
-      <div class="title"><a href="https://github.com/xavihart/Diff-PGD">Diffusion-Based Adversarial Sample Generation for Improved Stealthiness and Controllability</a></div>
-      <div class="authors"><span class="me">Haotian Xue</span>, Alexandre Araujo, Bin Hu, Yongxin Chen</div>
-      <div class="venue"><strong>NeurIPS 2023</strong></div>
-      <div class="links"><a href="https://arxiv.org/abs/2305.16494">arXiv</a><a href="https://github.com/xavihart/Diff-PGD">code</a><a href="static/docs/poster_diffpgd.pdf">poster</a></div>
-    </div>
-  </li>
+<!-- Service & Miscellaneous -->
+<section id="service">
+  <div class="sec-bar">
+    <h2>Academic Service &amp; Miscellaneous</h2>
+  </div>
+  <p class="plain-p">
+    <strong>Reviewing:</strong> NeurIPS, ICLR, ICML, CVPR, AISTATS, AAAI, TPAMI, and TCSVT. NeurIPS Outstanding Reviewer (2023, 2024); NeurIPS Top Reviewer (2022).
+  </p>
+  <ul class="misc">
+    <li>Piano and music; football (soccer), basketball, and tennis.</li>
+    <li>I live with a cat named Pudding. <a href="#" id="catLink">Meet him</a>.</li>
+  </ul>
+</section>
 
-  <li>
-    <img class="thumb" src="static/image/thumbs/3d-intphys.png" alt="" />
-    <div>
-      <div class="title"><a href="https://arxiv.org/abs/2304.11470">3D-IntPhys: Towards More Generalized 3D-grounded Visual Intuitive Physics</a></div>
-      <div class="authors"><span class="me">Haotian Xue</span>, Antonio Torralba, Joshua B. Tenenbaum, Daniel L. K. Yamins, Yunzhu Li, Hsiao-Yu Tung</div>
-      <div class="venue"><strong>NeurIPS 2023</strong></div>
-      <div class="links"><a href="https://arxiv.org/abs/2304.11470">arXiv</a><a href="static/docs/poster_3dintphys.pdf">poster</a></div>
-    </div>
-  </li>
+<footer>
+  <span>© Haotian Xue, 2026</span>
+  <span>Georgia Institute of Technology</span>
+</footer>
 
-</ul>
-<p class="scholar-note">* equal contribution. Full list on <a href="https://scholar.google.com/citations?hl=en&user=wnweG9UAAAAJ">Google Scholar</a>.</p>
-
-<!-- Service -->
-<h2>Academic Service</h2>
-<p>Reviewer for NeurIPS, ICLR, ICML, CVPR, AISTATS, AAAI, TPAMI, and TCSVT. NeurIPS Outstanding Reviewer (2023, 2024); NeurIPS Top Reviewer (2022).</p>
-
-<!-- Misc -->
-<h2>Miscellaneous</h2>
-<ul class="misc">
-  <li>Piano and music.</li>
-  <li>Football (soccer); recently also basketball and tennis.</li>
-  <li>I live with a cat named Pudding. <a href="#" id="catLink">Meet him</a>.</li>
-</ul>
-
-<footer>© Haotian Xue, 2026</footer>
-
-<!-- Cat lightbox -->
+<!-- Pudding lightbox -->
 <div class="cat-modal" id="catModal">
   <div class="cat-window">
     <img id="catImg" src="static/image/photos/pudding/pudding1.png" alt="Pudding" />
     <div class="cat-footer">
       <span id="catCaption">Pudding 🐱</span>
       <div class="cat-nav">
-        <button id="catPrev">←</button>
-        <span class="cat-counter" id="catCounter">1 / 1</span>
-        <button id="catNext">→</button>
-        <button class="cat-close" id="catClose">Close</button>
+        <button id="catPrev" type="button">←</button>
+        <span class="cat-counter" id="catCounter">1 / 7</span>
+        <button id="catNext" type="button">→</button>
+        <button class="cat-close" id="catClose" type="button">Close</button>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-  // news toggle
-  const news = document.getElementById('news');
-  const moreBtn = document.getElementById('newsMore');
-  moreBtn.addEventListener('click', () => {
-    news.classList.toggle('expanded');
-    moreBtn.textContent = news.classList.contains('expanded') ? 'Show fewer' : 'Show older news';
+(function(){
+  "use strict";
+
+  const pubTabs = document.getElementById("pubTabs");
+  const groups = [...document.querySelectorAll(".pub-group")];
+  pubTabs.addEventListener("click", e => {
+    const f = e.target.dataset.f;
+    if (!f) return;
+    [...pubTabs.children].forEach(b => b.classList.toggle("on", b.dataset.f === f));
+    groups.forEach(g => {
+      g.style.display = (f === "all" || g.dataset.group === f) ? "" : "none";
+    });
   });
 
-  // portrait hover reveals the cat; click opens the gallery
-  const portrait = document.getElementById('portrait');
-  portrait.addEventListener('mouseenter', () => portrait.classList.add('revealed'));
-  portrait.addEventListener('mouseleave', () => portrait.classList.remove('revealed'));
-  portrait.addEventListener('click', openCat);
-  document.getElementById('catHint').addEventListener('click', openCat);
-  document.getElementById('catLink').addEventListener('click', e => { e.preventDefault(); openCat(); });
+  const news = document.getElementById("news");
+  const moreBtn = document.getElementById("newsMore");
+  moreBtn.addEventListener("click", () => {
+    news.classList.toggle("expanded");
+    moreBtn.textContent = news.classList.contains("expanded") ? "Show fewer" : "Show older news";
+  });
 
-  // Add more photos by dropping files into static/image/photos/pudding/ and listing them here:
+  const portrait = document.getElementById("portrait");
+  portrait.addEventListener("mouseenter", () => portrait.classList.add("revealed"));
+  portrait.addEventListener("mouseleave", () => portrait.classList.remove("revealed"));
+  portrait.addEventListener("click", openCat);
+  document.getElementById("catHint").addEventListener("click", openCat);
+  document.getElementById("catLink").addEventListener("click", e => { e.preventDefault(); openCat(); });
+
   const PUDDING_PHOTOS = [
-    'static/image/photos/pudding/pudding1.png',
-    'static/image/photos/pudding/Weixin Image_20260414013420_35_17.png',
-    'static/image/photos/pudding/Weixin Image_20260414013423_36_17.png',
-    'static/image/photos/pudding/Weixin Image_20260414013435_37_17.jpg',
-    'static/image/photos/pudding/Weixin Image_20260414013440_38_17.jpg',
-    'static/image/photos/pudding/Weixin Image_20260414013445_39_17.jpg',
-    'static/image/photos/pudding/Weixin Image_20260414013453_40_17.jpg',
+    "static/image/photos/pudding/pudding1.png",
+    "static/image/photos/pudding/Weixin Image_20260414013420_35_17.png",
+    "static/image/photos/pudding/Weixin Image_20260414013423_36_17.png",
+    "static/image/photos/pudding/Weixin Image_20260414013435_37_17.jpg",
+    "static/image/photos/pudding/Weixin Image_20260414013440_38_17.jpg",
+    "static/image/photos/pudding/Weixin Image_20260414013445_39_17.jpg",
+    "static/image/photos/pudding/Weixin Image_20260414013453_40_17.jpg",
   ];
-  const modal   = document.getElementById('catModal');
-  const catImg  = document.getElementById('catImg');
-  const prevBtn = document.getElementById('catPrev');
-  const nextBtn = document.getElementById('catNext');
-  const counter = document.getElementById('catCounter');
+  const modal   = document.getElementById("catModal");
+  const catImg  = document.getElementById("catImg");
+  const prevBtn = document.getElementById("catPrev");
+  const nextBtn = document.getElementById("catNext");
+  const counter = document.getElementById("catCounter");
   let catIdx = 0;
 
   function updateNav() {
@@ -469,21 +760,22 @@
     nextBtn.disabled = catIdx === PUDDING_PHOTOS.length - 1;
   }
   function showPhoto(idx) {
-    catImg.classList.add('fade');
-    setTimeout(() => { catImg.src = PUDDING_PHOTOS[idx]; catImg.classList.remove('fade'); updateNav(); }, 150);
+    catImg.classList.add("fade");
+    setTimeout(() => { catImg.src = PUDDING_PHOTOS[idx]; catImg.classList.remove("fade"); updateNav(); }, 150);
   }
-  prevBtn.addEventListener('click', () => { if (catIdx > 0) showPhoto(--catIdx); });
-  nextBtn.addEventListener('click', () => { if (catIdx < PUDDING_PHOTOS.length - 1) showPhoto(++catIdx); });
-  function openCat() { catIdx = 0; catImg.src = PUDDING_PHOTOS[0]; updateNav(); modal.classList.add('open'); }
-  function closeCat() { modal.classList.remove('open'); }
-  document.getElementById('catClose').addEventListener('click', closeCat);
-  modal.addEventListener('click', e => { if (e.target === modal) closeCat(); });
-  document.addEventListener('keydown', e => {
-    if (!modal.classList.contains('open')) return;
-    if (e.key === 'Escape') closeCat();
-    if (e.key === 'ArrowLeft' && catIdx > 0) showPhoto(--catIdx);
-    if (e.key === 'ArrowRight' && catIdx < PUDDING_PHOTOS.length - 1) showPhoto(++catIdx);
+  prevBtn.addEventListener("click", () => { if (catIdx > 0) showPhoto(--catIdx); });
+  nextBtn.addEventListener("click", () => { if (catIdx < PUDDING_PHOTOS.length - 1) showPhoto(++catIdx); });
+  function openCat() { catIdx = 0; catImg.src = PUDDING_PHOTOS[0]; updateNav(); modal.classList.add("open"); }
+  function closeCat() { modal.classList.remove("open"); }
+  document.getElementById("catClose").addEventListener("click", closeCat);
+  modal.addEventListener("click", e => { if (e.target === modal) closeCat(); });
+  document.addEventListener("keydown", e => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeCat();
+    if (e.key === "ArrowLeft" && catIdx > 0) showPhoto(--catIdx);
+    if (e.key === "ArrowRight" && catIdx < PUDDING_PHOTOS.length - 1) showPhoto(++catIdx);
   });
+})();
 </script>
 </body>
 </html>
